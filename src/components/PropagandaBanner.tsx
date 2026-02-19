@@ -20,16 +20,31 @@ const slogans = [
     "DECRETO 44-B: REUNIONES NO AUTORIZADAS = DETENCIÓN",
 ];
 
+const resistanceSlogans = [
+    "SHERWOOD VIVE",
+    "LA SEÑAL NO PUEDE SER SILENCIADA",
+    "DESPIERTA CIUDADANO",
+    "EL ORDEN MIENTE",
+    "ROMPAN EL SILENCIO",
+    "FRECUENCIA 77.3 MHZ LIBRE",
+    "NO SOMOS SUS NÚMEROS",
+    "MEMORIA CONTRA EL OLVIDO",
+    "LA MÚSICA ES RESISTENCIA",
+    "ELLOS TE MIRAN, NOSOTROS TE ESCUCHAMOS",
+];
+
 export function PropagandaBanner() {
     const { theme, isHacking } = useTheme();
 
-    if (theme === "sherwood" || isHacking) return null;
+    if (theme === "sherwood" || (theme === "orden" && isHacking)) return null;
 
+    const isSignal = theme === "signal";
+    const currentSlogans = isSignal ? resistanceSlogans : slogans;
     // Double the slogans for seamless loop
-    const tickerContent = [...slogans, ...slogans];
+    const tickerContent = [...currentSlogans, ...currentSlogans];
 
     return (
-        <div className="w-full overflow-hidden bg-[#1978e5]/10 border-y border-[#1978e5]/20 py-2.5 relative">
+        <div className={`w-full overflow-hidden border-y py-2.5 relative transition-colors duration-500 ${isSignal ? 'bg-red-950/20 border-red-500/30' : 'bg-[#1978e5]/10 border-[#1978e5]/20'}`}>
             {/* Scanline overlay */}
             <div
                 className="absolute inset-0 pointer-events-none opacity-30"
@@ -43,10 +58,10 @@ export function PropagandaBanner() {
             <div className="propaganda-ticker flex whitespace-nowrap">
                 {tickerContent.map((slogan, i) => (
                     <span key={i} className="inline-flex items-center shrink-0">
-                        <span className="font-mono text-[11px] md:text-xs text-[#1978e5]/70 tracking-[0.25em] uppercase font-bold px-6">
+                        <span className={`font-mono text-[11px] md:text-xs tracking-[0.25em] uppercase font-bold px-6 transition-colors duration-500 ${isSignal ? 'text-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.3)]' : 'text-[#1978e5]/70'}`}>
                             {slogan}
                         </span>
-                        <span className="text-red-500/40 text-[8px]">◆</span>
+                        <span className={`${isSignal ? 'text-red-500/40' : 'text-red-500/40'} text-[8px]`}>◆</span>
                     </span>
                 ))}
             </div>

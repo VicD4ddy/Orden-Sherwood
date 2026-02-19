@@ -1,249 +1,236 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { Navbar } from "@/components/Navbar";
 import { useTheme } from "@/context/ThemeContext";
-
-const decrees = [
-    {
-        ref: "001-SEC",
-        category: "Orden de Seguridad Nacional",
-        stamp: "VIGENTE",
-        stampStyle: "text-red-600 border-red-600",
-        title: "DECRETO 001:",
-        subtitle: "EL SILENCIO ES COMPLICIDAD",
-        paragraphs: [
-            "Es el deber sagrado de cada ciudadano informar sobre cualquier conducta irregular en su entorno inmediato. El silencio ante la traición es traición en sí misma.",
-            "Toda omisión de reporte sobre actividades sospechosas, diálogos disidentes o comportamientos que se alejen de la norma establecida será sancionada bajo el Código de Lealtad Activa. La vigilancia no es una carga, es el abrazo protector del Estado.",
-        ],
-        sigLabel: "Firma del Alto Consejo",
-        signature: "M. Valerius Primus",
-    },
-    {
-        ref: "002-EST",
-        category: "Orden de Estabilidad Social",
-        stamp: null,
-        stampStyle: "",
-        badge: "Transparencia Total",
-        title: "DECRETO 002:",
-        subtitle: "LA PRIVACIDAD ES UN RIESGO",
-        paragraphs: [
-            "La transparencia total garantiza la paz colectiva. Aquel que nada oculta, nada teme. Los espacios de sombra son el cultivo de la duda y el desorden.",
-            "Se establece la obligatoriedad de mantener dispositivos de audio y video en estado activo dentro de recintos privados. La privacidad es un concepto arcaico que solo sirve a quienes desean actuar fuera de la luz del Orden.",
-        ],
-        sigLabel: "Sello de Autoridad",
-        signature: "El Alto Consejo",
-    },
-    {
-        ref: "003-CIV",
-        category: "Orden de Civismo y Armonía",
-        stamp: "ORDENADO",
-        stampStyle: "text-[#1a1a1a] border-[#1a1a1a] rotate-[5deg]",
-        title: "DECRETO 003:",
-        subtitle: "SONREÍR ES UN DEBER",
-        paragraphs: [
-            "La moral pública es el motor de la economía y la seguridad. Una expresión de descontento es una afrenta al esfuerzo de la nación.",
-            "Se exige a cada ciudadano mantener una actitud de optimismo y gratitud en espacios públicos. El ceño fruncido o la expresión de tristeza se considerará sabotaje emocional y será tratado mediante cursos de Realineación de Gratitud.",
-        ],
-        sigLabel: "Firma Certificada",
-        signature: "A. Seraphina Thorne",
-    },
-];
+import { Navbar } from "@/components/Navbar";
+import { SurveillanceOverlay } from "@/components/SurveillanceOverlay";
+import { PropagandaBanner } from "@/components/PropagandaBanner";
+import { CRTOverlay } from "@/components/common/CRTOverlay";
 
 export default function DecretosPage() {
-    const router = useRouter();
     const { theme } = useTheme();
-
     const isCompromised = theme === "signal" || theme === "sherwood";
-    const isSignal = theme === "signal";
-    const isSherwood = theme === "sherwood";
+
+    const decrees = [
+        {
+            ref: "001-SEC",
+            category: "Orden de Seguridad Nacional",
+            stamp: "VIGENTE",
+            stampStyle: "text-red-600 border-red-600",
+            title: "DECRETO 001:",
+            subtitle: "EL SILENCIO ES COMPLICIDAD",
+            paragraphs: [
+                "Es el deber sagrado de cada ciudadano informar sobre cualquier conducta irregular en su entorno inmediato. El silencio ante la traición es traición en sí misma.",
+                "Toda omisión de reporte sobre actividades sospechosas, diálogos disidentes o comportamientos que se alejen de la norma establecida será sancionada bajo el Código de Lealtad Activa. La vigilancia no es una carga, es el abrazo protector del Estado.",
+            ],
+            sigLabel: "Firma del Alto Consejo",
+            signature: "M. Valerius Primus",
+            sherwoodTitle: "LA VOZ ES NUESTRA ARMA",
+            sherwoodSubtitle: "EL SILENCIO HA TERMINADO",
+        },
+        {
+            ref: "002-EST",
+            category: "Orden de Estabilidad Social",
+            stamp: null,
+            stampStyle: "",
+            badge: "Transparencia Total",
+            title: "DECRETO 002:",
+            subtitle: "LA PRIVACIDAD ES UN RIESGO",
+            paragraphs: [
+                "La transparencia total garantiza la paz colectiva. Aquel que nada oculta, nada teme. Los espacios de sombra son el cultivo de la duda y el desorden.",
+                "Se establece la obligatoriedad de mantener dispositivos de audio y video en estado activo dentro de recintos privados. La privacidad es un concepto arcaico que solo sirve a quienes desean actuar fuera de la luz del Orden.",
+            ],
+            sigLabel: "Sello de Autoridad",
+            signature: "El Alto Consejo",
+            sherwoodTitle: "EL SECRETO ES LIBERTAD",
+            sherwoodSubtitle: "LA PRIVACIDAD ES UN DERECHO",
+        },
+        {
+            ref: "003-CIV",
+            category: "Orden de Civismo y Armonía",
+            stamp: "ORDENADO",
+            stampStyle: "text-[#1a1a1a] border-[#1a1a1a]",
+            title: "DECRETO 003:",
+            subtitle: "SONREÍR ES UN DEBER",
+            paragraphs: [
+                "La moral pública es el motor de la economía and la seguridad. Una expresión de descontento es una afrenta al esfuerzo de la nación.",
+                "Se exige a cada ciudadano mantener una actitud de optimismo y gratitud en espacios públicos. El ceño fruncido o la expresión de tristeza se considerará sabotaje emocional y será tratado mediante cursos de Realineación de Gratitud.",
+            ],
+            sigLabel: "Firma Certificada",
+            signature: "A. Seraphina Thorne",
+            sherwoodTitle: "EL GRITO ES VIDA",
+            sherwoodSubtitle: "TU DOLOR ES REAL",
+        },
+    ];
 
     return (
-        <div className={`min-h-screen font-inter antialiased transition-colors duration-700 ${isCompromised ? 'bg-[#0a0c10]' : 'bg-[#110808]'}`}>
-            {/* Top Navigation Bar */}
+        <div className={`relative min-h-screen transition-colors duration-1000 flex flex-col overflow-x-hidden ${isCompromised ? 'bg-[#0a0505]' : 'bg-[#111922]'}`}>
+            <CRTOverlay />
+            <div className="grain-layer"></div>
+
             <Navbar />
 
-            {/* Main Document Area */}
-            <main className="relative flex min-h-screen flex-col items-center py-12 px-4 sm:px-6 lg:px-8">
-                <div
-                    className="w-full max-w-4xl mt-24 mb-24 shadow-[0_0_60px_-15px_rgba(0,0,0,0.3)] overflow-hidden border-x border-t border-gray-400/30 relative mx-auto"
-                    style={{
-                        backgroundColor: "#fdfbf7",
-                        backgroundImage:
-                            "url(https://www.transparenttextures.com/patterns/p6.png)",
-                        boxShadow: "0 0 50px rgba(0,0,0,0.1)",
-                    }}
-                >
-                    {/* Header Banner */}
-                    <div className="border-b-4 border-double border-[#1a1a1a]/20 p-8 text-center space-y-4">
-                        <div className="flex justify-center mb-6">
-                            <div className="w-24 h-24 border-2 border-[#1a1a1a] flex items-center justify-center p-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-14 h-14 text-[#1a1a1a]">
-                                    <path d="M11.584 2.376a.75.75 0 01.832 0l9 6a.75.75 0 01-.832 1.248L12 3.901 3.416 9.624a.75.75 0 01-.832-1.248l9-6z" />
-                                    <path fillRule="evenodd" d="M20.25 10.332v9.918H21a.75.75 0 010 1.5H3a.75.75 0 010-1.5h.75v-9.918a.75.75 0 01.634-.74A49.109 49.109 0 0112 9c2.59 0 5.134.202 7.616.592a.75.75 0 01.634.74zm-7.5 2.418a.75.75 0 00-1.5 0v6.75a.75.75 0 001.5 0v-6.75zm3-.75a.75.75 0 01.75.75v6.75a.75.75 0 01-1.5 0v-6.75a.75.75 0 01.75-.75zM9 12.75a.75.75 0 00-1.5 0v6.75a.75.75 0 001.5 0v-6.75z" clipRule="evenodd" />
-                                </svg>
+            <div className="w-full">
+                <PropagandaBanner />
+            </div>
+
+            <SurveillanceOverlay />
+
+            <main className="w-full max-w-4xl mx-auto mt-16 px-4 z-10 font-serif flex flex-col items-center pb-20">
+                {/* Document Container */}
+                <div className={`relative mx-auto transition-all duration-1000 transform ${isCompromised ? 'rotate-[-0.5deg]' : 'rotate-0'}`}>
+
+                    {/* The "Paper" Sheet */}
+                    <div className={`relative p-8 md:p-16 lg:p-20 shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-1000 ${isCompromised
+                        ? 'bg-[#1a0a0a] border-red-900/30 text-red-100/10'
+                        : 'bg-[#fcfaf2] border-gray-300 text-gray-900'
+                        } border min-h-[1200px]`}>
+
+                        {/* Paper Texture Overlay */}
+                        <div className={`absolute inset-0 pointer-events-none opacity-[0.4] mix-blend-multiply bg-[url('https://www.transparenttextures.com/patterns/handmade-paper.png')]`}></div>
+
+                        {/* Official Header */}
+                        <header className="relative flex flex-col items-center mb-16 border-b-2 border-current pb-8 opacity-80">
+                            <div className={`w-20 h-20 mb-4 border-2 border-current rounded-full flex items-center justify-center font-bold text-4xl`}>
+                                O
+                            </div>
+                            <h2 className="text-sm tracking-[0.4em] font-bold uppercase mb-2">Ministerio de la Verdad</h2>
+                            <h1 className="text-3xl md:text-5xl font-black tracking-tight uppercase text-center mb-1">
+                                {isCompromised ? 'LAS MENTIRAS DEL CONSEJO' : 'DECRETOS NACIONALES'}
+                            </h1>
+                            <p className="text-[10px] font-mono tracking-widest uppercase opacity-60">
+                                {isCompromised ? 'INTERCEPTADO // EXPEDIENTE_LIBRE' : 'GACETA OFICIAL // REGISTRO 1984-X'}
+                            </p>
+                        </header>
+
+                        {/* Confidentiality Stamp */}
+                        <div className={`absolute top-12 right-8 md:right-16 transition-all duration-1000 ${isCompromised ? 'opacity-0 scale-150 rotate-45' : 'opacity-100 rotate-12'}`}>
+                            <div className="border-4 border-red-900/20 px-4 py-1 text-red-900/20 font-black text-xl md:text-2xl tracking-[0.2em] rounded">
+                                CLASIFICADO
                             </div>
                         </div>
-                        <h2
-                            className={`text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none transition-colors ${isCompromised ? 'text-red-700' : 'text-[#1a1a1a]'}`}
-                            style={{ fontFamily: "'Playfair Display', serif" }}
-                        >
-                            {isCompromised ? 'MENTIRAS DEL CONSEJO' : 'DECRETOS DEL ALTO CONSEJO'}
-                        </h2>
-                        <div className="flex items-center justify-center gap-4 py-2 border-y border-[#1a1a1a]/10">
-                            <span className="text-[10px] font-bold tracking-[0.3em] uppercase opacity-60 text-[#1a1a1a]">
-                                Gaceta Nacional No. 1984-X
-                            </span>
-                            <span className="w-2 h-2 rounded-full bg-red-600"></span>
-                            <span className="text-[10px] font-bold tracking-[0.3em] uppercase opacity-60 text-[#1a1a1a]">
-                                Año del Gran Renacimiento
-                            </span>
-                        </div>
-                        <p className={`max-w-xl mx-auto text-sm italic font-medium transition-colors ${isCompromised ? 'text-red-900/60' : 'text-[#1a1a1a]/70'}`}>
-                            {isCompromised
-                                ? "La voz de la opresión ha sido silenciada. Estos mandatos ya no tienen poder sobre Sherwood. El despertar ha comenzado."
-                                : "\"La Voz de la Estabilidad. Cualquier desviación de estos mandatos será interpretada como un acto de hostilidad contra el bienestar común y corregida con la severidad requerida.\""}
-                        </p>
-                    </div>
 
-                    {/* Decrees */}
-                    <div className="p-8 md:p-16 space-y-24">
-                        {decrees.map((decree, idx) => (
-                            <section
-                                key={decree.ref}
-                                id={`decreto-00${idx + 1}`}
-                                className="relative group"
-                            >
-                                {/* Side Reference */}
-                                <div className="absolute -left-12 top-0 hidden lg:flex flex-col items-center gap-2 opacity-20 group-hover:opacity-100 transition-opacity">
-                                    <span
-                                        className="text-[10px] font-bold uppercase tracking-widest text-[#1a1a1a]"
-                                        style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
-                                    >
-                                        REF: {decree.ref}
-                                    </span>
-                                    <div className="w-px h-24 bg-[#1a1a1a]/30"></div>
-                                </div>
-
-                                <div className="space-y-6">
-                                    {/* Category + Stamp */}
-                                    <div className="flex justify-between items-start flex-wrap gap-2">
-                                        <span className="text-xs font-bold tracking-widest text-red-600 uppercase">
+                        {/* Decrees Loop */}
+                        <div className="space-y-24 relative">
+                            {decrees.map((decree, index) => (
+                                <section key={decree.ref} className="relative">
+                                    {/* Category & Status Stamp */}
+                                    <div className="flex justify-between items-start mb-6">
+                                        <span className="text-xs font-bold tracking-widest uppercase opacity-50">
                                             {decree.category}
                                         </span>
                                         {decree.stamp && (
-                                            <span
-                                                className={`inline-block border-[3px] px-3 py-0.5 text-xs font-black tracking-[2px] uppercase opacity-85 mix-blend-multiply transition-all ${isSignal ? 'text-red-700 border-red-700 line-through' : decree.stampStyle}`}
-                                                style={{ transform: decree.stampStyle.includes("rotate") ? "rotate(5deg)" : "rotate(-8deg)" }}
-                                            >
-                                                {isSignal ? 'ANULADO' : decree.stamp}
-                                            </span>
-                                        )}
-                                        {decree.badge && (
-                                            <div className="flex items-center gap-1 text-[#1a1a1a]/30 italic text-xs">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
-                                                    <path d="M10 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" />
-                                                    <path fillRule="evenodd" d="M.664 10.59a1.651 1.651 0 010-1.186A10.004 10.004 0 0110 3c4.257 0 7.893 2.66 9.336 6.41.147.381.146.804 0 1.186A10.004 10.004 0 0110 17c-4.257 0-7.893-2.66-9.336-6.41z" clipRule="evenodd" />
-                                                </svg>
-                                                {decree.badge}
+                                            <div className={`border-2 px-3 py-0.5 text-[10px] font-black tracking-widest uppercase transform rotate-[-12deg] transition-all duration-1000 ${isCompromised
+                                                ? 'text-red-600 border-red-600 line-through opacity-30 shadow-[0_0_10px_rgba(220,38,38,0.2)]'
+                                                : decree.stampStyle
+                                                }`}>
+                                                {isCompromised ? 'ANULADO' : decree.stamp}
                                             </div>
                                         )}
                                     </div>
 
-                                    {/* Title */}
-                                    <h3
-                                        className={`text-3xl md:text-4xl font-bold leading-tight border-l-4 pl-4 transition-colors ${isSignal ? 'text-red-800 border-red-800' : 'text-[#1a1a1a] border-red-600'}`}
-                                        style={{ fontFamily: "'Playfair Display', serif" }}
-                                    >
-                                        <span className={isSignal ? 'line-through opacity-40' : ''}>{decree.title}</span>
-                                        <br />
-                                        <span className={isSignal ? 'text-red-600' : ''}>{isSignal ? `SUBVERSIÓN: ${decree.subtitle}` : decree.subtitle}</span>
-                                    </h3>
+                                    {/* Decree Heading */}
+                                    <div className="relative mb-8">
+                                        <div className={`transition-all duration-1000 ${isCompromised ? 'opacity-10 blur-[2px] line-through decoration-red-900 decoration-2' : 'opacity-100'}`}>
+                                            <h3 className="text-2xl font-black tracking-tighter mb-1">{decree.title}</h3>
+                                            <p className="text-3xl md:text-4xl font-black tracking-tight leading-none">{decree.subtitle}</p>
+                                        </div>
 
-                                    {/* Body */}
-                                    <div className="text-sm text-[#1a1a1a]/80 font-medium leading-relaxed max-w-2xl space-y-4">
+                                        {/* Subversive Overlay */}
+                                        {isCompromised && (
+                                            <div className="absolute top-0 left-0 w-full z-10">
+                                                <h3 className="text-2xl font-black text-red-600/80 italic tracking-tighter mb-1 animate-pulse">
+                                                    SHERWOOD :: {decree.sherwoodTitle}
+                                                </h3>
+                                                <p className="text-3xl md:text-5xl font-black text-red-600 italic tracking-tighter leading-none drop-shadow-[0_0_10px_rgba(220,38,38,0.4)] animate-[intense-glitch_4s_infinite_linear_alternate-reverse]">
+                                                    {decree.sherwoodSubtitle}
+                                                </p>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    {/* Paragraphs */}
+                                    <div className="space-y-4">
                                         {decree.paragraphs.map((p, i) => (
-                                            <p key={i}>{p}</p>
+                                            <p key={i} className={`text-base md:text-lg font-medium leading-relaxed transition-all duration-1000 ${isCompromised ? 'text-white/5 blur-[1px]' : 'text-gray-900/80'
+                                                }`}>
+                                                {p}
+                                            </p>
                                         ))}
                                     </div>
 
-                                    {/* Signature + Button */}
-                                    <div className="flex flex-wrap items-center justify-between pt-8 border-t border-[#1a1a1a]/5 gap-6">
+                                    {/* Signatures Area */}
+                                    <div className="mt-10 flex justify-between items-end transition-all duration-1000">
                                         <div className="space-y-1">
-                                            <p className="text-[10px] uppercase font-bold text-[#1a1a1a]/40">
-                                                {decree.sigLabel}
-                                            </p>
-                                            <p
-                                                className="italic text-xl opacity-80 text-[#1a1a1a]"
-                                                style={{ fontFamily: "'Playfair Display', serif" }}
-                                            >
+                                            <p className="text-[10px] uppercase font-bold opacity-40">{decree.sigLabel}</p>
+                                            <p className={`text-2xl italic transition-all duration-1000 ${isCompromised ? 'text-red-900/20 line-through' : 'opacity-80'}`} style={{ fontFamily: "'Playfair Display', serif" }}>
                                                 {decree.signature}
                                             </p>
                                         </div>
-                                        <button
-                                            onClick={() => isSignal && router.push("/sherwood")}
-                                            className={`text-[12px] font-black tracking-[0.25em] uppercase px-10 py-4 transition-all shadow-md ${isSignal ? 'bg-black text-red-500 border border-red-500 hover:bg-red-600 hover:text-white' : 'bg-red-600 hover:bg-black text-white'}`}
-                                        >
-                                            {isSignal ? 'REBELARSE' : 'ACEPTAR Y ACATAR'}
-                                        </button>
+                                        {isCompromised && (
+                                            <div className="text-right">
+                                                <p className="text-[10px] uppercase font-bold text-red-600 italic">Validado por Sherwood</p>
+                                                <div className="w-24 h-8 bg-red-600 text-white flex items-center justify-center font-black text-xs tracking-widest transform rotate-[-2deg] shadow-[0_4px_10px_rgba(220,38,38,0.4)]">
+                                                    LIBRE
+                                                </div>
+                                            </div>
+                                        )}
                                     </div>
-                                </div>
-                            </section>
-                        ))}
-                    </div>
 
-                    {/* Footer */}
-                    <footer className="bg-[#1a1a1a] p-12 text-white">
-                        <div className="grid md:grid-cols-2 gap-12 border-b border-white/10 pb-12 mb-12">
-                            <div className="space-y-6">
-                                <div className="w-16 h-16 border border-white/40 flex items-center justify-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 text-white">
-                                        <path fillRule="evenodd" d="M8.603 3.799A4.49 4.49 0 0112 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 013.498 1.307 4.491 4.491 0 011.307 3.497A4.49 4.49 0 0121.75 12a4.49 4.49 0 01-1.549 3.397 4.491 4.491 0 01-1.307 3.497 4.491 4.491 0 01-3.497 1.307A4.49 4.49 0 0112 21.75a4.49 4.49 0 01-3.397-1.549 4.49 4.49 0 01-3.498-1.306 4.491 4.491 0 01-1.307-3.498A4.49 4.49 0 012.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 011.307-3.497 4.49 4.49 0 013.497-1.307zm7.007 6.387a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clipRule="evenodd" />
-                                    </svg>
-                                </div>
-                                <h4
-                                    className={`text-2xl font-bold italic transition-colors ${isSignal ? 'text-red-500' : 'text-white'}`}
-                                    style={{ fontFamily: "'Playfair Display', serif" }}
-                                >
-                                    {isSignal ? 'Sherwood es libre.' : 'El Orden prevalece.'}
-                                </h4>
-                                <p className="text-xs text-white/60 leading-relaxed uppercase tracking-widest">
-                                    Este documento es propiedad del Departamento de Información
-                                    Central. Su copia o distribución no autorizada es castigable
-                                    según el Código Penal 80.
-                                </p>
+                                    <div className="mt-12 border-b border-current opacity-10"></div>
+                                </section>
+                            ))}
+                        </div>
+
+                        {/* Formal Footer */}
+                        <footer className="mt-20 flex justify-between items-end opacity-60">
+                            <div className="space-y-1">
+                                <p className="text-[10px] font-bold uppercase tracking-widest">Aprobado por: El Alto Consejo</p>
+                                <p className="text-[10px] font-mono tracking-tighter">REF_GACETA: 1984-X-ALPHA</p>
                             </div>
-                            <div className="flex flex-col justify-end items-end gap-4">
-                                <div className="text-right">
-                                    <p className="text-[10px] text-white/40 uppercase font-bold tracking-[0.3em]">
-                                        Cero Tolerancia a la Traición
-                                    </p>
-                                    <p className="text-xs text-red-500 font-bold">
-                                        LÍNEA DE DENUNCIAS: 00-1984
-                                    </p>
+                            <div className="w-32 h-32 border-2 border-current rounded-full flex items-center justify-center opacity-40 group hover:opacity-100 transition-opacity">
+                                <span className="text-[8px] font-mono text-center px-4 uppercase leading-tight">
+                                    {isCompromised ? 'Sello Corrompido por la Verdad' : 'Sello Infalible de Autoridad'}
+                                </span>
+                            </div>
+                        </footer>
+
+                        {/* HACKED Stamp - Signal Theme */}
+                        {isCompromised && (
+                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20 overflow-hidden">
+                                <div className="border-[15px] border-red-600 px-12 py-6 bg-red-950/20 text-red-500 font-black text-[120px] md:text-[200px] tracking-tighter drop-shadow-[0_0_30px_rgba(220,38,38,0.6)] transform rotate-[-25deg] uppercase opacity-20">
+                                    NULIDAD
                                 </div>
                             </div>
-                        </div>
-                        <div className="flex flex-wrap justify-between gap-4 text-[10px] font-bold text-white/30 uppercase tracking-[0.2em]">
-                            <span>© EL ALTO CONSEJO - TODOS LOS DERECHOS RESERVADOS</span>
-                            <div className="flex gap-8">
-                                <a className="hover:text-red-500 transition-colors cursor-pointer">
-                                    Archivos
-                                </a>
-                                <a className="hover:text-red-500 transition-colors cursor-pointer">
-                                    Privacidad (N/A)
-                                </a>
-                                <a className="hover:text-red-500 transition-colors cursor-pointer">
-                                    Términos de Obediencia
-                                </a>
+                        )}
+
+                        {isCompromised && (
+                            <div className="absolute bottom-40 left-10 rotate-12 pointer-events-none z-20">
+                                <div className="border-4 border-red-600 px-6 py-2 bg-red-900/10 text-red-500 font-black text-4xl tracking-tighter drop-shadow-[0_0_15px_rgba(220,38,38,0.4)]">
+                                    DESPIERTA
+                                </div>
                             </div>
-                        </div>
-                    </footer>
+                        )}
+                    </div>
+                </div>
+
+                {/* Final Call to Action area consistent with the site */}
+                <div className="mt-20 flex flex-col items-center gap-6">
+                    <p className={`font-mono text-xs tracking-widest uppercase ${isCompromised ? 'text-red-500 animate-pulse' : 'text-[#1978e5]/50'}`}>
+                        {isCompromised ? '-- LOS DECRETOS HAN MUERTO --' : '-- SIGUE LAS DIRECTIVAS --'}
+                    </p>
+                    <button
+                        className={`font-mono text-xs font-bold tracking-[0.2em] px-10 py-4 rounded transition-all duration-500 transform uppercase border ${isCompromised
+                            ? 'bg-red-600 border-red-500 text-white hover:bg-red-700 hover:scale-110 shadow-[0_0_20px_rgba(220,38,38,0.3)]'
+                            : 'border-white/20 text-white/40 hover:border-[#1978e5] hover:text-[#1978e5]'
+                            }`}
+                    >
+                        {isCompromised ? 'DESPERTAR' : 'ACEPTAR ORDEN'}
+                    </button>
                 </div>
             </main>
 
-            {/* Grain Overlay */}
-            <div className="fixed inset-0 pointer-events-none opacity-[0.03] mix-blend-overlay bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+            {/* Global Grain Layer */}
+            <div className="fixed inset-0 pointer-events-none opacity-[0.05] mix-blend-screen bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] z-[60]"></div>
         </div>
     );
 }

@@ -34,6 +34,7 @@ export function SurveillanceOverlay() {
 
     // Set camera ID based on page
     useEffect(() => {
+        const isSignal = theme === "signal";
         const cameraMap: Record<string, string> = {
             "/": "CAM-001-CENTRAL",
             "/armonia": "CAM-014-ARMONIA",
@@ -43,68 +44,85 @@ export function SurveillanceOverlay() {
             "/terminal": "CAM-099-TERMINAL",
             "/sherwood": "CAM-ERR-??????",
         };
-        setCameraId(cameraMap[pathname] || "CAM-000-UNKNOWN");
-    }, [pathname]);
 
-    // Only show on El Orden pages
-    if (theme === "sherwood" || isHacking) return null;
+        let baseId = cameraMap[pathname] || "CAM-000-UNKNOWN";
+
+        if (isSignal) {
+            // Glitch the ID if signal is intercepted
+            const glitches = ["ERR", "BYPASS", "HCK", "VIV"];
+            const randomGlitch = glitches[Math.floor(Math.random() * glitches.length)];
+            baseId = baseId.replace("CAM", `[${randomGlitch}]`);
+        }
+
+        setCameraId(baseId);
+    }, [pathname, theme]);
+
+    const isSignal = theme === "signal";
+
+    // Only show on El Orden pages (or Signal), hide on Armonia to clear radar view
+    if (theme === "sherwood" || (theme === "orden" && isHacking) || pathname === "/armonia") return null;
 
     return (
-        <div className="fixed inset-0 pointer-events-none z-[900]">
+        <div className={`fixed inset-0 pointer-events-none z-[900] transition-colors duration-1000 ${isSignal ? 'opacity-80' : 'opacity-100'}`}>
             {/* Corner brackets - surveillance camera frame */}
-            {/* Top-left corner */}
             <div className="absolute top-20 left-4">
-                <div className="w-8 h-8 border-t-2 border-l-2 border-white/20"></div>
+                <div className={`w-8 h-8 border-t-2 border-l-2 ${isSignal ? 'border-red-500/40 animate-pulse' : 'border-white/20'}`}></div>
             </div>
-            {/* Top-right corner */}
             <div className="absolute top-20 right-4">
-                <div className="w-8 h-8 border-t-2 border-r-2 border-white/20"></div>
+                <div className={`w-8 h-8 border-t-2 border-r-2 ${isSignal ? 'border-red-500/40 animate-pulse' : 'border-white/20'}`}></div>
             </div>
-            {/* Bottom-left corner */}
             <div className="absolute bottom-4 left-4">
-                <div className="w-8 h-8 border-b-2 border-l-2 border-white/20"></div>
+                <div className={`w-8 h-8 border-b-2 border-l-2 ${isSignal ? 'border-red-500/40 animate-pulse' : 'border-white/20'}`}></div>
             </div>
-            {/* Bottom-right corner */}
             <div className="absolute bottom-4 right-4">
-                <div className="w-8 h-8 border-b-2 border-r-2 border-white/20"></div>
+                <div className={`w-8 h-8 border-b-2 border-r-2 ${isSignal ? 'border-red-500/40 animate-pulse' : 'border-white/20'}`}></div>
             </div>
 
             {/* Top-left: REC indicator + Camera ID */}
             <div className="absolute top-[5.5rem] left-14 flex items-center gap-3">
                 <div className="flex items-center gap-1.5">
                     <span
-                        className={`w-2 h-2 rounded-full transition-opacity duration-100 ${recBlink ? "bg-red-600 opacity-100 shadow-[0_0_6px_rgba(220,38,38,0.8)]" : "bg-red-600 opacity-20"
+                        className={`w-2 h-2 rounded-full transition-opacity duration-100 ${recBlink ? (isSignal ? "bg-red-400 opacity-100 shadow-[0_0_10px_red]" : "bg-red-600 opacity-100 shadow-[0_0_6px_rgba(220,38,38,0.8)]") : "opacity-20 bg-red-600"
                             }`}
                     ></span>
-                    <span className="font-mono text-[10px] text-red-500/80 tracking-wider font-bold">
-                        REC
+                    <span className={`font-mono text-[10px] tracking-wider font-bold ${isSignal ? 'text-red-400' : 'text-red-500/80'}`}>
+                        {isSignal ? "INTERCEPTED" : "REC"}
                     </span>
                 </div>
-                <span className="font-mono text-[9px] text-white/30 tracking-widest">
+                <span className={`font-mono text-[9px] tracking-widest ${isSignal ? 'text-red-500/60 font-black' : 'text-white/30'}`}>
                     {cameraId}
                 </span>
             </div>
 
             {/* Top-right: Timestamp */}
             <div className="absolute top-[5.5rem] right-14">
-                <span className="font-mono text-[10px] text-white/30 tracking-wider">
-                    {time}
+                <span className={`font-mono text-[10px] tracking-wider ${isSignal ? 'text-red-500/60' : 'text-white/30'}`}>
+                    {isSignal ? "[SIGNAL_SYNC_77.3]" : time}
                 </span>
             </div>
 
-            {/* Bottom-left: EL ORDEN branding */}
+            {/* Bottom-left: EL ORDEN branding (Subverted) */}
             <div className="absolute bottom-6 left-14 flex items-center gap-3">
-                <span className="font-mono text-[9px] text-white/20 tracking-[0.3em] uppercase">
-                    El Orden · Vigilancia Ciudadana
+                <span className={`font-mono text-[9px] tracking-[0.3em] uppercase ${isSignal ? 'text-red-500/40 line-through' : 'text-white/20'}`}>
+                    {isSignal ? "SISTEMA COMPROMETIDO" : "El Orden · Vigilancia Ciudadana"}
                 </span>
+                {isSignal && (
+                    <span className="font-mono text-[9px] text-white/40 tracking-[0.3em] uppercase animate-pulse">
+                        SHERWOOD VIVE
+                    </span>
+                )}
             </div>
 
             {/* Bottom-right: Status indicators */}
             <div className="absolute bottom-6 right-14 flex items-center gap-3">
-                <span className="font-mono text-[9px] text-green-500/40 tracking-wider">▮ FACIAL</span>
-                <span className="font-mono text-[9px] text-green-500/40 tracking-wider">▮ AUDIO</span>
-                <span className="font-mono text-[9px] text-white/20 tracking-wider">
-                    {pathname === "/terminal" ? "⚠ MONITORED" : "SECURE"}
+                <span className={`font-mono text-[9px] tracking-wider ${isSignal ? 'text-red-600 animate-pulse' : 'text-green-500/40'}`}>
+                    {isSignal ? "⚠ OVERRIDE" : "▮ FACIAL"}
+                </span>
+                <span className={`font-mono text-[9px] tracking-wider ${isSignal ? 'text-red-600 animate-pulse' : 'text-green-500/40'}`}>
+                    {isSignal ? "⚠ BYPASS" : "▮ AUDIO"}
+                </span>
+                <span className={`font-mono text-[9px] tracking-wider ${isSignal ? 'text-red-400 font-bold underline' : 'text-white/20'}`}>
+                    {isSignal ? "EXFILTRATING_DATA..." : (pathname === "/terminal" ? "⚠ MONITORED" : "SECURE")}
                 </span>
             </div>
 

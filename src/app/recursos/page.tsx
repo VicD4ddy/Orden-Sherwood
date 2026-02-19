@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { useTheme } from "@/context/ThemeContext";
@@ -104,16 +105,38 @@ export default function RecursosPage() {
     const { theme, setTheme } = useTheme();
     const { playBeep } = useSound();
 
+    const [isScanning, setIsScanning] = useState(false);
+    const [isVerifying, setIsVerifying] = useState(false);
+
     const isCompromised = theme === "signal" || theme === "sherwood";
     const isSignal = theme === "signal";
     const isSherwood = theme === "sherwood";
 
     const handleAction = () => {
-        if (isCompromised) {
-            router.push("/sherwood");
-        } else {
-            setTheme("signal");
+        if (isSignal) {
+            setTheme("orden");
+            return;
         }
+
+        if (isSherwood) {
+            router.push("/sherwood");
+            return;
+        }
+
+        // Start Biometric Scan Sequence
+        setIsScanning(true);
+        playBeep();
+
+        setTimeout(() => {
+            setIsScanning(false);
+            setIsVerifying(true);
+
+            // Wait in "Verifying" state before final glitch
+            setTimeout(() => {
+                setTheme("signal");
+                setIsVerifying(false);
+            }, 1200);
+        }, 1500);
     };
 
     return (
@@ -203,14 +226,35 @@ export default function RecursosPage() {
                     <div className="mt-auto pt-6">
                         <button
                             onClick={handleAction}
-                            className={`w-full text-white font-black py-6 rounded-xl flex flex-col items-center justify-center gap-1 shadow-lg transition-transform active:scale-95 group relative overflow-hidden ${isSignal ? 'bg-black border border-red-500 shadow-red-500/20' : 'bg-red-600 hover:bg-red-600/90 shadow-red-600/20'}`}
+                            disabled={isScanning || isVerifying}
+                            className={`w-full text-white font-black py-6 rounded-xl flex flex-col items-center justify-center gap-1 shadow-lg transition-all active:scale-95 group relative overflow-hidden ${isSignal ? 'bg-black border border-red-500 shadow-red-500/20' : (isVerifying ? 'bg-emerald-600 shadow-emerald-500/40' : 'bg-red-600 hover:bg-red-600/90 shadow-red-600/20')} ${isScanning ? 'cursor-wait' : ''}`}
                         >
+                            {/* Laser Scan Overlay */}
+                            {isScanning && (
+                                <div className="absolute inset-0 z-20 pointer-events-none overflow-hidden">
+                                    <div className="absolute left-0 right-0 h-[2px] bg-red-400 shadow-[0_0_15px_rgba(239,68,68,0.8)] animate-[laser-scan_1.5s_linear_infinite]"></div>
+                                    <div className="absolute inset-0 bg-red-500/5 animate-pulse"></div>
+                                </div>
+                            )}
+
                             <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                            <span className="text-xs tracking-[0.4em] uppercase opacity-70">{isSignal ? 'VOLVER AL' : 'Mandato Supremo'}</span>
-                            <span className="text-3xl tracking-tighter">{isSignal ? 'TABLERO' : 'OBEDECER'}</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={`w-10 h-10 mt-2 transition-transform ${isSignal ? 'text-red-500' : 'opacity-50 group-hover:scale-110'}`}>
-                                <path fillRule="evenodd" d="M12 3.75a6.715 6.715 0 00-3.722 1.118.75.75 0 11-.828-1.25 8.25 8.25 0 0112.8 6.883c0 3.014-.574 5.897-1.62 8.543a.75.75 0 01-1.395-.551A21.69 21.69 0 0018.75 10.5 6.75 6.75 0 0012 3.75zM6.157 5.739a.75.75 0 01.21 1.04A6.715 6.715 0 005.25 10.5c0 1.613-.463 3.12-1.265 4.393a.75.75 0 01-1.27-.8A6.715 6.715 0 003.75 10.5c0-1.68.503-3.246 1.367-4.55a.75.75 0 011.04-.211zM12 7.5a3 3 0 00-3 3c0 3.1-1.176 5.927-3.105 8.056a.75.75 0 11-1.112-1.008A10.459 10.459 0 007.5 10.5a4.5 4.5 0 119 0 17.93 17.93 0 01-.746 5.09.75.75 0 01-1.436-.431c.424-1.413.682-2.942.682-4.659a3 3 0 00-3-3z" clipRule="evenodd" />
-                            </svg>
+
+                            <span className="text-xs tracking-[0.4em] uppercase opacity-70">
+                                {isScanning ? 'BIO_METRÍA' : (isVerifying ? 'PROCESANDO' : (isSignal ? 'VOLVER AL' : 'Mandato Supremo'))}
+                            </span>
+
+                            <h2 className={`text-3xl tracking-tighter transition-all ${isVerifying ? 'animate-[text-corrupt_1.2s_infinite_step-end]' : ''}`}>
+                                {isScanning ? 'ESCANEANDO' : (isVerifying ? 'VERIFICANDO' : (isSignal ? 'TABLERO' : 'OBEDECER'))}
+                            </h2>
+
+                            <div className="relative mt-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={`w-10 h-10 transition-transform ${isSignal ? 'text-red-500' : (isVerifying ? 'text-white' : 'opacity-50 group-hover:scale-110')} ${isScanning ? 'animate-pulse text-red-400' : ''}`}>
+                                    <path fillRule="evenodd" d="M12 3.75a6.715 6.715 0 00-3.722 1.118.75.75 0 11-.828-1.25 8.25 8.25 0 0112.8 6.883c0 3.014-.574 5.897-1.62 8.543a.75.75 0 01-1.395-.551A21.69 21.69 0 0018.75 10.5 6.75 6.75 0 0012 3.75zM6.157 5.739a.75.75 0 01.21 1.04A6.715 6.715 0 005.25 10.5c0 1.613-.463 3.12-1.265 4.393a.75.75 0 01-1.27-.8A6.715 6.715 0 003.75 10.5c0-1.68.503-3.246 1.367-4.55a.75.75 0 011.04-.211zM12 7.5a3 3 0 00-3 3c0 3.1-1.176 5.927-3.105 8.056a.75.75 0 11-1.112-1.008A10.459 10.459 0 007.5 10.5a4.5 4.5 0 119 0 17.93 17.93 0 01-.746 5.09.75.75 0 01-1.436-.431c.424-1.413.682-2.942.682-4.659a3 3 0 00-3-3z" clipRule="evenodd" />
+                                </svg>
+                                {isScanning && (
+                                    <div className="absolute inset-0 bg-red-500/20 blur-md rounded-full animate-ping"></div>
+                                )}
+                            </div>
                         </button>
                     </div>
                 </aside>
@@ -221,10 +265,6 @@ export default function RecursosPage() {
                         <div>
                             <span className={`text-xs font-mono mb-1 block ${isSignal ? 'text-red-500 italic' : 'text-[#1978e5]'}`}>{isSignal ? 'SISTEMA_RECOMPROMETIDO / FILTRADOS' : 'SISTEMA_CENTRAL / RECURSOS'}</span>
                             <h1 className="text-4xl font-black uppercase tracking-tighter">{isSignal ? 'INTELIGENCIA FILTRADA' : 'Portal de Recursos y Directivas'}</h1>
-                        </div>
-                        <div className="flex bg-[#111821] border border-[#243447] rounded-lg p-1">
-                            <button className="px-4 py-2 bg-[#1978e5] text-white text-xs font-bold rounded">GRID</button>
-                            <button className="px-4 py-2 text-slate-500 text-xs font-bold rounded">LIST</button>
                         </div>
                     </div>
 

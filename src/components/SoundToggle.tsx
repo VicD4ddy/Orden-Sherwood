@@ -2,19 +2,21 @@
 
 import { useSound } from "@/context/SoundContext";
 import { useTheme } from "@/context/ThemeContext";
+import { usePathname } from "next/navigation";
 
 export function SoundToggle() {
     const { isMuted, toggleMute } = useSound();
     const { theme, isHacking } = useTheme();
+    const pathname = usePathname();
 
-    if (isHacking) return null;
+    if (isHacking || pathname === "/armonia") return null;
 
     return (
         <button
             onClick={toggleMute}
             className={`fixed bottom-6 left-6 z-[950] w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-300 cursor-pointer group ${theme === "sherwood"
-                    ? "border-green-500/30 bg-black/60 hover:border-green-500/60"
-                    : "border-[#1978e5]/30 bg-black/60 hover:border-[#1978e5]/60"
+                ? "border-green-500/30 bg-black/60 hover:border-green-500/60"
+                : "border-[#1978e5]/30 bg-black/60 hover:border-[#1978e5]/60"
                 }`}
             title={isMuted ? "Activar sonido" : "Silenciar"}
         >

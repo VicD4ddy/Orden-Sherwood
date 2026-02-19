@@ -14,6 +14,8 @@ interface ThemeContextType {
     isRevealing: boolean;
     triggerReveal: () => void;
     onRevealComplete: () => void;
+    showSocialCredit: boolean;
+    setShowSocialCredit: (show: boolean) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -22,6 +24,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const [theme, setTheme] = useState<Theme>("orden");
     const [isHacking, setIsHacking] = useState(false);
     const [isRevealing, setIsRevealing] = useState(false);
+    const [showSocialCredit, setShowSocialCredit] = useState(false);
 
     // Optional: Persist theme or check system preference, but requirement says default is "orden"
 
@@ -76,7 +79,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
             onHackComplete,
             isRevealing,
             triggerReveal,
-            onRevealComplete
+            onRevealComplete,
+            showSocialCredit,
+            setShowSocialCredit
         }}>
             {children}
         </ThemeContext.Provider>

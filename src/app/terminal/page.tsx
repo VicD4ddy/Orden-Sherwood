@@ -243,9 +243,46 @@ export default function TerminalPage() {
     const isSignal = theme === "signal";
     const isSherwood = theme === "sherwood";
     const [cmdInput, setCmdInput] = useState("");
-    const [commandHistory, setCommandHistory] = useState<CommandEntry[]>([]);
+    const [commandHistory, setCommandHistory] = useState<CommandEntry[]>([
+        {
+            command: "AYUDA",
+            timestamp: "00:00:00",
+            responses: commandResponses["AYUDA"]
+        }
+    ]);
     const [glitchActive, setGlitchActive] = useState(false);
+    const [shakeActive, setShakeActive] = useState(false);
+    const [mapCompromised, setMapCompromised] = useState(false);
     const logEndRef = useRef<HTMLDivElement>(null);
+
+    const triggerVoltage = () => {
+        setShakeActive(true);
+        playBeep();
+        setTimeout(() => setShakeActive(false), 800);
+    };
+
+    const triggerTruth = () => {
+        playBeep();
+        const truthEntries = [
+            { text: "▮ EL ORDEN MIENTE: PROTOCOLO 7B ES SUPRESIÓN ▮", type: "white", isResistance: true },
+            { text: "Summerblue Records no fue un error aleatorio. Fue el primer nodo de la resistencia.", type: "primary", isResistance: true },
+            { text: "La música de Sherwood contiene los códigos de desbloqueo de la red.", type: "primary", isResistance: true },
+            { text: "BUSCA EL INSOMNIO. BUSCA LO SALVAJE.", type: "alert", isResistance: true }
+        ];
+
+        setCommandHistory(prev => [...prev, {
+            command: "DIFUNDIR_VERDAD",
+            timestamp: new Date().toLocaleTimeString("es-ES", { hour12: false }),
+            responses: truthEntries
+        }]);
+        setGlitchActive(true);
+        setTimeout(() => setGlitchActive(false), 1500);
+    };
+
+    const triggerResistanceMap = () => {
+        setMapCompromised(!mapCompromised);
+        playBeep();
+    };
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -316,7 +353,7 @@ export default function TerminalPage() {
     };
 
     return (
-        <div className={`text-slate-300 overflow-hidden h-screen flex flex-col font-inter transition-colors duration-700 ${isCompromised ? 'bg-[#0d1117]' : 'bg-[#0a0c10]'}`}>
+        <div className={`text-slate-300 overflow-hidden h-screen flex flex-col font-inter transition-all duration-700 ${isCompromised ? 'bg-[#0d1117]' : 'bg-[#0a0c10]'} ${shakeActive ? 'animate-[screen-shake_0.2s_infinite]' : ''}`}>
             {/* Header / Navbar */}
             <Navbar />
 
@@ -425,32 +462,50 @@ export default function TerminalPage() {
 
                 {/* Main Content: Tactical Map */}
                 <section className="flex-1 flex flex-col relative" style={{ backgroundImage: "radial-gradient(circle, #243447 1px, transparent 1px)", backgroundSize: "20px 20px" }}>
-                    <div className={`p-6 border-b flex justify-between items-center transition-colors ${isSignal ? 'bg-red-950/20 border-red-500/20' : 'bg-[#161b22]/20 border-[#243447]'}`}>
-                        <div>
-                            <h2 className="text-2xl font-black text-white tracking-tight uppercase tracking-tighter">{isSignal ? 'CONTROL_RED_LIBERADA' : 'MAPA TÁCTICO DE SECTORES'}</h2>
-                            <p className="text-sm text-slate-500">{isSignal ? 'Sincronización total con la red de frecuencia 77.3 MHz.' : 'Supervisión en tiempo real de la zona metropolitana central.'}</p>
-                        </div>
-                        <div className="hidden md:flex gap-4">
-                            <div className="flex items-center gap-6 bg-[#0a0c10]/80 px-4 py-2 rounded border border-[#243447]">
-                                <div className="flex items-center gap-2">
-                                    <span className={`w-2 h-2 rounded-full ${isSignal ? 'bg-red-500 animate-pulse shadow-[0_0_8px_red]' : 'bg-[#1978e5]'}`}></span>
-                                    <span className="text-[10px] font-bold text-slate-400">{isSignal ? 'SHERWOOD' : 'ACTIVO'}</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <span className={`w-2 h-2 rounded-full ${isSignal ? 'bg-white/20' : 'bg-red-500 animate-pulse'}`}></span>
-                                    <span className="text-[10px] font-bold text-slate-400">{isSignal ? 'EL ORDEN' : 'CUARENTENA'}</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <span className="w-2 h-2 rounded-full bg-slate-600"></span>
-                                    <span className="text-[10px] font-bold text-slate-400">DESCONECTADO</span>
+                    {/* Main Header - only visible when browsing the map */}
+                    {commandHistory.length === 0 && (
+                        <div className={`p-4 md:p-6 border-b flex justify-between items-center transition-colors shrink-0 ${isSignal ? 'bg-red-950/20 border-red-500/20' : 'bg-[#161b22]/20 border-[#243447]'}`}>
+                            <div className="flex flex-col gap-1 max-w-[70%] md:max-w-none">
+                                <h2 className="text-lg md:text-2xl font-black text-white tracking-tight uppercase tracking-tighter truncate md:whitespace-normal">{isSignal ? 'CONTROL_RED_LIBERADA' : 'MAPA TÁCTICO DE SECTORES'}</h2>
+                                <p className="text-[10px] md:text-sm text-slate-500 line-clamp-2 md:line-clamp-none">{isSignal ? 'Sincronización total con la red de frecuencia 77.3 MHz.' : 'Supervisión en tiempo real de la zona metropolitana central.'}</p>
+                            </div>
+                            <div className="hidden md:flex gap-4">
+                                <div className="flex items-center gap-6 bg-[#0a0c10]/80 px-4 py-2 rounded border border-[#243447]">
+                                    <div className="flex items-center gap-2">
+                                        <span className={`w-2 h-2 rounded-full ${isSignal ? 'bg-red-500 animate-pulse shadow-[0_0_8px_red]' : 'bg-[#1978e5]'}`}></span>
+                                        <span className="text-[10px] font-bold text-slate-400">{isSignal ? 'SHERWOOD' : 'ACTIVO'}</span>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <span className={`w-2 h-2 rounded-full ${isSignal ? 'bg-white/20' : 'bg-red-500 animate-pulse'}`}></span>
+                                        <span className="text-[10px] font-bold text-slate-400">{isSignal ? 'EL ORDEN' : 'CUARENTENA'}</span>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <span className="w-2 h-2 rounded-full bg-slate-600"></span>
+                                        <span className="text-[10px] font-bold text-slate-400">DESCONECTADO</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    )}
 
                     {/* Map Grid - hidden when terminal output is active */}
                     {commandHistory.length === 0 && (
                         <div className="flex-1 relative overflow-hidden">
+                            {mapCompromised && (
+                                <div className="absolute inset-0 z-20 bg-red-950/40 backdrop-blur-[2px] flex items-center justify-center p-10">
+                                    <div className="border-4 border-red-600 p-8 bg-black/80 max-w-lg text-center shadow-[0_0_50px_rgba(220,38,38,0.5)] animate-pulse">
+                                        <h2 className="text-4xl font-black text-red-600 mb-4 tracking-tighter">SISTEMA COMPROMETIDO</h2>
+                                        <p className="text-red-500 font-mono text-sm leading-relaxed">
+                                            CONTROL PERIMETRAL ANULADO. NODOS DE VIGILANCIA EN MODO DEPURACIÓN. LA SEÑAL DE SHERWOOD ESTÁ TRANSMITIENDO DESDE CADA TERMINAL DEL SECTOR.
+                                        </p>
+                                        <div className="mt-6 flex justify-center gap-4">
+                                            <div className="w-12 h-1 bg-red-600"></div>
+                                            <div className="w-12 h-1 bg-red-600"></div>
+                                            <div className="w-12 h-1 bg-red-600"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
                             <div className="absolute inset-0 opacity-40">
                                 <div className="h-full w-full flex items-center justify-center p-12">
                                     <div className="grid grid-cols-6 grid-rows-6 gap-4 w-full h-full">
@@ -490,18 +545,18 @@ export default function TerminalPage() {
 
                             {/* Sector Details Overlay - hidden when commands active */}
                             {commandHistory.length === 0 && (
-                                <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between pointer-events-none">
-                                    <div className="p-4 bg-[#161b22]/80 border border-[#243447] backdrop-blur-md rounded-lg w-64 pointer-events-auto">
-                                        <div className="flex justify-between items-start mb-4">
+                                <div className="absolute bottom-4 left-4 right-4 flex flex-col md:flex-row md:items-end justify-between pointer-events-none gap-4">
+                                    <div className="p-3 md:p-4 bg-[#161b22]/80 border border-[#243447] backdrop-blur-md rounded-lg w-full md:w-64 pointer-events-auto scale-90 md:scale-100 origin-bottom-left">
+                                        <div className="flex justify-between items-start mb-2 md:mb-4">
                                             <div>
-                                                <h4 className="text-white font-bold text-sm">DETALLES SECTOR</h4>
-                                                <p className="text-[10px] text-[#1978e5]">ID: BETA-V-99</p>
+                                                <h4 className="text-white font-bold text-xs md:text-sm">DETALLES SECTOR</h4>
+                                                <p className="text-[8px] md:text-[10px] text-[#1978e5]">ID: BETA-V-99</p>
                                             </div>
-                                            <span className="text-[10px] font-mono bg-[#1978e5]/20 text-[#1978e5] px-2 py-0.5 rounded">ESTABLE</span>
+                                            <span className="text-[8px] md:text-[10px] font-mono bg-[#1978e5]/20 text-[#1978e5] px-2 py-0.5 rounded">ESTABLE</span>
                                         </div>
-                                        <div className="space-y-3">
+                                        <div className="space-y-2 md:space-y-3">
                                             <div>
-                                                <div className="flex justify-between text-[10px] mb-1">
+                                                <div className="flex justify-between text-[8px] md:text-[10px] mb-1">
                                                     <span className="text-slate-500">POBLACIÓN</span>
                                                     <span className="text-white">142,883</span>
                                                 </div>
@@ -510,7 +565,7 @@ export default function TerminalPage() {
                                                 </div>
                                             </div>
                                             <div>
-                                                <div className="flex justify-between text-[10px] mb-1">
+                                                <div className="flex justify-between text-[8px] md:text-[10px] mb-1">
                                                     <span className="text-slate-500">NIVEL DE AMENAZA</span>
                                                     <span className="text-white">BAJO (2.1%)</span>
                                                 </div>
@@ -521,16 +576,16 @@ export default function TerminalPage() {
                                         </div>
                                     </div>
 
-                                    <div className="flex gap-2 pointer-events-auto">
-                                        <div className="bg-[#161b22]/80 border border-[#243447] backdrop-blur-md p-3 rounded-lg flex gap-4">
+                                    <div className="flex gap-2 pointer-events-auto scale-90 md:scale-100 origin-bottom-right justify-end md:justify-start">
+                                        <div className="bg-[#161b22]/80 border border-[#243447] backdrop-blur-md p-2 md:p-3 rounded-lg flex gap-3 md:gap-4">
                                             <div className="flex flex-col">
-                                                <span className="text-[8px] text-slate-500 uppercase">Red de Datos</span>
-                                                <span className="text-xs text-white font-mono">984.2 TB/s</span>
+                                                <span className="text-[6px] md:text-[8px] text-slate-500 uppercase">Red de Datos</span>
+                                                <span className="text-[10px] md:text-xs text-white font-mono">984.2 TB/s</span>
                                             </div>
-                                            <div className="h-8 w-px bg-[#243447]"></div>
+                                            <div className="h-6 md:h-8 w-px bg-[#243447]"></div>
                                             <div className="flex flex-col">
-                                                <span className="text-[8px] text-slate-500 uppercase">Carga CPU</span>
-                                                <span className="text-xs text-white font-mono">42%</span>
+                                                <span className="text-[6px] md:text-[8px] text-slate-500 uppercase">Carga CPU</span>
+                                                <span className="text-[10px] md:text-xs text-white font-mono">42%</span>
                                             </div>
                                         </div>
                                     </div>
@@ -541,9 +596,9 @@ export default function TerminalPage() {
 
                     {/* Command Output Panel - visible when commands exist */}
                     {commandHistory.length > 0 && (
-                        <div className={`flex-1 flex flex-col border-t-2 border-[#1978e5] bg-[#0d1117] overflow-hidden ${glitchActive ? 'hack-glitch-text' : ''}`}>
-                            {/* Header bar */}
-                            <div className={`flex items-center justify-between px-5 py-3 border-b shrink-0 transition-colors ${isSignal ? 'bg-black border-red-500/40' : 'bg-[#161b22] border-[#243447]'}`}>
+                        <div className={`flex-1 flex flex-col border-none bg-[#0d1117] overflow-hidden ${glitchActive ? 'hack-glitch-text' : ''}`}>
+                            {/* Header bar - now acts as the main header */}
+                            <div className={`flex items-center justify-between px-4 md:px-5 py-4 border-b shrink-0 transition-colors ${isSignal ? 'bg-black border-red-500/40' : 'bg-[#161b22] border-[#243447]'}`}>
                                 <div className="flex items-center gap-3">
                                     <span className={`w-2.5 h-2.5 rounded-full animate-pulse shadow-[0_0_8px_currentColor] ${isSignal ? 'bg-red-500 text-red-600' : 'bg-green-500 text-green-500'}`}></span>
                                     <span className="text-sm font-bold text-white uppercase tracking-wider">{isSignal ? 'CANAL_ZERO :: RESPUESTA' : 'Terminal de Respuesta'}</span>
@@ -554,7 +609,7 @@ export default function TerminalPage() {
                                 </div>
                             </div>
                             {/* Scrollable output */}
-                            <div className="flex-1 overflow-y-auto p-5 space-y-4 font-mono text-[13px]">
+                            <div className="flex-1 overflow-y-auto p-4 md:p-5 space-y-4 font-mono text-[13px]">
                                 {commandHistory.map((entry, i) => (
                                     <div key={`main-cmd-${i}`} className="space-y-2 pb-4 border-b border-[#243447]/50 last:border-0">
                                         <div className="flex items-center gap-2">
@@ -582,11 +637,11 @@ export default function TerminalPage() {
                     )}
 
                     {/* Command Input */}
-                    <div className="h-12 border-t border-[#243447] bg-[#0a0c10] flex items-center px-4 gap-4 font-mono shrink-0">
+                    <div className="h-14 md:h-12 border-t border-[#243447] bg-[#0a0c10] flex items-center px-4 gap-2 md:gap-4 font-mono shrink-0">
                         <span className="text-[#1978e5] text-sm font-bold animate-pulse">&gt;</span>
                         <input
-                            className="flex-1 bg-transparent border-none text-[#1978e5] text-sm focus:ring-0 focus:outline-none placeholder:text-[#1978e5]/30"
-                            placeholder="INTRODUCIR DIRECTIVA... (escribe AYUDA)"
+                            className="flex-1 bg-transparent border-none text-[#1978e5] text-sm focus:ring-0 focus:outline-none placeholder:text-[#1978e5]/30 min-w-0"
+                            placeholder="DIRECTIVA..."
                             type="text"
                             value={cmdInput}
                             onChange={(e) => setCmdInput(e.target.value)}
@@ -594,16 +649,16 @@ export default function TerminalPage() {
                         />
                         <button
                             onClick={handleCommand}
-                            className="text-[10px] text-[#1978e5] border border-[#1978e5]/30 px-3 py-1 rounded hover:bg-[#1978e5]/10 transition-all font-bold"
+                            className={`text-[10px] border px-4 py-2 rounded transition-all font-bold whitespace-nowrap active:scale-95 ${isSignal ? 'text-red-500 border-red-500/30' : 'text-[#1978e5] border-[#1978e5]/30'}`}
                         >
                             EJECUTAR
                         </button>
-                        <span className="text-[10px] text-slate-600 hidden md:block">INPUT_REQ_ID: EO-MARCUS_VAL</span>
+                        <span className="text-[10px] text-slate-600 hidden lg:block">INPUT_REQ_ID: EO-MARCUS_VAL</span>
                     </div>
                 </section>
 
                 {/* Right Sidebar: Process Log */}
-                <aside className="w-80 border-l border-[#243447] bg-[#161b22]/30 hidden xl:flex flex-col overflow-hidden">
+                <aside className="w-80 border-l border-[#243447] bg-[#161b22]/30 hidden lg:flex flex-col overflow-hidden">
                     <div className="p-4 border-b border-[#243447] bg-[#161b22]/50 shrink-0">
                         <h3 className="text-white font-bold text-xs flex items-center gap-2 uppercase tracking-widest">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-[#1978e5]">
@@ -668,21 +723,27 @@ export default function TerminalPage() {
 
                     {/* Action Buttons */}
                     <div className="p-4 bg-[#0a0c10] border-t border-red-500/20 grid grid-cols-2 gap-2 shrink-0">
-                        <button className={`border text-white text-[10px] font-bold p-2 transition-all rounded ${isSignal ? 'bg-red-900/20 border-red-600 hover:bg-red-600' : 'bg-[#161b22] border-[#243447] hover:bg-[#1978e5]/10 hover:border-[#1978e5]'}`}>
+                        <button
+                            onClick={triggerVoltage}
+                            className={`border text-white text-[10px] font-bold p-2 transition-all rounded ${isSignal ? 'bg-red-900/20 border-red-600 hover:bg-red-600' : 'bg-[#161b22] border-[#243447] hover:bg-[#1978e5]/10 hover:border-[#1978e5]'}`}>
                             {isSignal ? 'PROPAGAR VOLTAJE' : 'ENVIAR REFUERZOS'}
                         </button>
-                        <button className={`border text-white text-[10px] font-bold p-2 transition-all rounded ${isSignal ? 'bg-red-900/20 border-red-600 hover:bg-red-600' : 'bg-[#161b22] border-[#243447] hover:bg-[#1978e5]/10 hover:border-[#1978e5]'}`}>
+                        <button
+                            onClick={triggerTruth}
+                            className={`border text-white text-[10px] font-bold p-2 transition-all rounded ${isSignal ? 'bg-red-900/20 border-red-600 hover:bg-red-600' : 'bg-[#161b22] border-[#243447] hover:bg-[#1978e5]/10 hover:border-[#1978e5]'}`}>
                             {isSignal ? 'DIFUNDIR VERDAD' : 'NOTIFICAR ALTO MANDO'}
                         </button>
-                        <button className={`col-span-2 border text-white text-[10px] font-bold p-2 transition-all rounded ${isSignal ? 'bg-black border-red-500 text-red-500 animate-pulse' : 'bg-red-500/20 border-red-500/40 text-red-500 hover:bg-red-500/30'}`}>
+                        <button
+                            onClick={triggerResistanceMap}
+                            className={`col-span-2 border text-white text-[10px] font-bold p-2 transition-all rounded ${isSignal ? 'bg-black border-red-500 text-red-500 animate-pulse' : 'bg-red-500/20 border-red-500/40 text-red-500 hover:bg-red-500/30'}`}>
                             {isSignal ? 'DASHBOARD_COMPLETO_RESISTENCIA' : 'BLOQUEO TOTAL'}
                         </button>
                     </div>
                 </aside>
             </main>
 
-            {/* Footer */}
-            <footer className="h-8 border-t border-[#243447] bg-[#161b22] flex items-center justify-between px-6 font-mono text-[9px] text-slate-500 shrink-0">
+            {/* Footer - Hidden on mobile for immersive full-screen terminal */}
+            <footer className="h-8 border-t border-[#243447] bg-[#161b22] hidden md:flex items-center justify-between px-6 font-mono text-[9px] text-slate-500 shrink-0">
                 <div className="flex gap-6">
                     <span>TERMINAL_ID: 00FF-A12</span>
                     <span className="hidden md:inline">ENCRYPT: SHA-256 AES-X</span>

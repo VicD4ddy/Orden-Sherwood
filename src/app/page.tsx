@@ -231,8 +231,13 @@ export default function Home() {
     );
   }
 
-  const handleHack = () => {
+  const handleHeroHack = () => {
     triggerHack();
+  };
+
+  const handleHeroVulnerar = () => {
+    triggerHack();
+    router.push("/terminal");
   };
 
   // Default: Full "El Orden" page (scroll-down layout matching reference)
@@ -295,16 +300,10 @@ export default function Home() {
             </div>
             <div className="flex flex-wrap gap-4 pt-4">
               <button
-                onClick={handleHack}
-                className="flex-1 md:flex-none min-w-[160px] cursor-pointer items-center justify-center rounded h-14 px-8 bg-[#1978e5] text-white text-lg font-black tracking-widest hover:bg-white hover:text-black transition-all active:translate-y-1"
+                onClick={handleHeroVulnerar}
+                className="flex-1 md:flex-none min-w-[200px] cursor-pointer items-center justify-center rounded h-14 px-8 border-2 border-red-500 text-red-500 text-lg font-black tracking-widest hover:bg-red-500 hover:text-white transition-all animate-[button-glitch_1.5s_infinite_step-end] bg-red-500/10"
               >
-                HACKEAR
-              </button>
-              <button
-                onClick={handleHack}
-                className="flex-1 md:flex-none min-w-[160px] cursor-pointer items-center justify-center rounded h-14 px-8 border-2 border-red-500 text-red-500 text-lg font-black tracking-widest hover:bg-red-500 hover:text-white transition-all animate-[button-glitch_1.5s_infinite_step-end] bg-red-500/10"
-              >
-                RESISTIR
+                VULNERAR SISTEMA
               </button>
             </div>
           </div>

@@ -35,6 +35,7 @@ export const metadata: Metadata = {
 };
 
 import { Providers } from "./providers";
+import { SignalStatic } from "@/components/SignalStatic";
 
 export default function RootLayout({
   children,
@@ -46,7 +47,10 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${playfair.variable} ${courier.variable} ${anton.variable} antialiased bg-orden-bg text-orden-text overflow-x-hidden transition-colors duration-500`}
       >
-        <Providers>{children}</Providers>
+        <Providers>
+          <SignalStatic />
+          {children}
+        </Providers>
       </body>
     </html>
   );

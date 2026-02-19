@@ -260,11 +260,104 @@
       opacity: 0.8;
     }
   }
+
+  @keyframes laser-scan {
+    0% {
+      top: -10%;
+      opacity: 0;
+    }
+
+    10% {
+      opacity: 1;
+    }
+
+    90% {
+      opacity: 1;
+    }
+
+    100% {
+      top: 110%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes text-corrupt {
+
+    0%,
+    100% {
+      content: 'CIUDADANO VERIFICADO';
+      color: #39FF14;
+      text-shadow: 0 0 10px #39FF14;
+    }
+
+    33% {
+      content: 'C1UDADAN0 V3R1F1CAD0';
+      color: #39FF14;
+      text-shadow: 2px 0 #ff0000;
+    }
+
+    66% {
+      content: 'SISTEMA_VULNERADO';
+      color: #ff0000;
+      text-shadow: -2px 0 #1978e5;
+    }
+  }
 }
 
 /* Global Styles */
+html {
+  background-color: #050505;
+}
+
 body {
-  @apply bg-orden-bg text-orden-text antialiased;
+  @apply antialiased;
+  background-color: #050505;
+  color: #F5F5F0;
+  zoom: 90%;
+  min-height: 100vh;
+}
+
+/* Theme overrides for body background only if necessary, 
+   but keeping it dark helps with the "zoom-out" issue */
+.orden-theme:not(.signal-theme):not(.sherwood-theme) body {
+  /* Only use light background if not being subverted */
+  background-color: var(--color-orden-bg);
+  color: var(--color-orden-text);
+}
+
+.signal-theme body,
+.sherwood-theme body {
+  background-color: #0a0c10;
+  color: #F5F5F0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0c10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1978e540;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1978e580;
+}
+
+.signal-theme ::-webkit-scrollbar-thumb,
+.sherwood-theme ::-webkit-scrollbar-thumb {
+  background: #dc262640;
+}
+
+.signal-theme ::-webkit-scrollbar-thumb:hover,
+.sherwood-theme ::-webkit-scrollbar-thumb:hover {
+  background: #dc262680;
 }
 
 /* Utility classes for specific effects */

@@ -9,6 +9,7 @@ import { PropagandaLoader } from "../components/PropagandaLoader";
 import { SoundToggle } from "../components/SoundToggle";
 import { GlitchedCursor } from "../components/GlitchedCursor";
 import { SherwoodReveal } from "../components/SherwoodReveal";
+import { SocialCreditWidget } from "../components/SocialCreditWidget";
 
 function HackOverlay() {
     const { isHacking, onHackComplete, isRevealing, onRevealComplete } = useTheme();
@@ -26,6 +27,7 @@ function GlobalEffects({ children }: { children: React.ReactNode }) {
         <div className={theme === "signal" ? "signal-crt" : ""}>
             {children}
             <GlitchedCursor />
+            <SocialCreditWidget />
         </div>
     );
 }

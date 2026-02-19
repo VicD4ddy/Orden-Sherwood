@@ -14,8 +14,8 @@ export function GlitchedCursor() {
         const handleMouseMove = (e: MouseEvent) => {
             setPosition({ x: e.clientX, y: e.clientY });
 
-            // Add to trail
-            const newId = Date.now();
+            // Add to trail with unique random factor to avoid key collision
+            const newId = Date.now() + Math.random();
             setTrail(prev => [{ x: e.clientX, y: e.clientY, id: newId }, ...prev].slice(0, 5));
         };
 

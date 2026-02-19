@@ -86,9 +86,8 @@ export function HackSequence({ isActive, onComplete }: HackSequenceProps) {
             setTheme("signal");
         }, 7000);
 
-        // Stay on home page (signal layout renders there)
+        // Sequence complete
         setTimeout(() => {
-            router.push("/");
             onComplete();
         }, 7800);
     }, [isActive, router, setTheme, onComplete]);

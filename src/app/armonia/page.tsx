@@ -24,16 +24,38 @@ const feeds = [
     { sector: "SEC-12 REEDUCACIÓN", status: "locked", color: "[#1978e5]" },
 ];
 
+const TerminalButton = ({ children, onClick, variant = "primary", isCompromised = false }: { children: React.ReactNode, onClick?: () => void, variant?: "primary" | "secondary" | "danger", isCompromised?: boolean }) => {
+    const baseStyles = "relative px-4 py-2 text-[10px] font-black uppercase tracking-widest transition-all duration-300 overflow-hidden group";
+    const variants = {
+        primary: isCompromised
+            ? "bg-red-600/20 text-red-500 border border-red-500/50 hover:bg-red-600 hover:text-white shadow-[0_0_15px_rgba(220,38,38,0.2)]"
+            : "bg-[#1978e5]/10 text-[#1978e5] border border-[#1978e5]/50 hover:bg-[#1978e5] hover:text-white shadow-[0_0_15px_rgba(25,120,229,0.2)]",
+        secondary: "bg-transparent border border-white/20 text-white/60 hover:border-white hover:text-white",
+        danger: "bg-red-900/40 text-red-500 border border-red-500/50 hover:bg-red-600 hover:text-white"
+    };
+
+    return (
+        <button onClick={onClick} className={`${baseStyles} ${variants[variant]}`}>
+            <span className="relative z-10">{children}</span>
+            {/* Scanline hover effect */}
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/5 to-transparent -translate-y-full group-hover:translate-y-full transition-transform duration-500"></div>
+            {/* Corner accents */}
+            <div className={`absolute top-0 left-0 w-1 h-1 border-t border-l ${isCompromised ? 'border-red-400' : 'border-[#1978e5]'}`}></div>
+            <div className={`absolute bottom-0 right-0 w-1 h-1 border-b border-r ${isCompromised ? 'border-red-400' : 'border-[#1978e5]'}`}></div>
+            {isCompromised && <div className="absolute inset-0 opacity-0 group-hover:opacity-100 bg-red-600/10 pointer-events-none animate-pulse"></div>}
+        </button>
+    );
+};
+
 export default function ArmoniaPage() {
     const router = useRouter();
     const { theme } = useTheme();
     const [clock, setClock] = useState("14:23:45 UTC");
+    const [radarMode, setRadarMode] = useState<"idle" | "scanning" | "boosting" | "overloading" | "silencing">("idle");
 
     const isCompromised = theme === "signal" || theme === "sherwood";
     const isSignal = theme === "signal";
-    const isSherwood = theme === "sherwood";
     const accentColor = isCompromised ? "#dc2626" : "#1978e5";
-    const accentTailwind = isCompromised ? "red-600" : "[#1978e5]";
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -45,6 +67,11 @@ export default function ArmoniaPage() {
         return () => clearInterval(interval);
     }, []);
 
+    const handleRadarAction = (mode: typeof radarMode) => {
+        setRadarMode(mode);
+        setTimeout(() => setRadarMode("idle"), mode === "overloading" ? 4000 : 3000);
+    };
+
     return (
         <div className={`text-white font-inter overflow-hidden h-screen flex flex-col selection:bg-red-500/30 transition-colors duration-700 ${isCompromised ? 'bg-[#0d1117]' : 'bg-[#050505]'}`}>
             {/* Grid pattern overlay */}
@@ -53,8 +80,7 @@ export default function ArmoniaPage() {
             {/* Navigation */}
             <Navbar />
 
-            {/* Main Content */}
-            <main className="flex-1 flex overflow-hidden p-4 gap-4 relative z-10">
+            <main className="flex-1 flex flex-col lg:flex-row p-2 lg:p-4 gap-2 lg:gap-4 relative z-10 overflow-hidden">
                 {/* Left Sidebar: Feeds */}
                 <div className="w-80 hidden lg:flex flex-col gap-4 overflow-y-auto">
                     {/* Title */}
@@ -104,14 +130,14 @@ export default function ArmoniaPage() {
                         </div>
                     ))}
 
-                    <button className={`w-full py-3 text-white text-[10px] font-black uppercase tracking-widest rounded transition-all mt-auto shadow-lg hover:scale-[1.02] active:scale-95 ${isSignal ? 'bg-red-600 shadow-red-600/20' : 'bg-[#1978e5] hover:bg-[#1978e5]/90'}`}>
+                    <TerminalButton isCompromised={isSignal} onClick={() => handleRadarAction("scanning")}>
                         {isSignal ? 'ROMPE EL SILENCIO' : 'Intervención Inmediata'}
-                    </button>
+                    </TerminalButton>
                 </div>
 
                 {/* Center: Citizen Tracking Radar */}
-                <div className="flex-1 flex flex-col gap-4">
-                    <div className={`flex-1 rounded flex flex-col relative overflow-hidden transition-colors ${isSignal ? 'bg-black/60 shadow-inner' : 'bg-[#111821]'}`} style={{ border: `1px solid ${isSignal ? 'rgba(220,38,38,0.4)' : 'rgba(25,120,229,0.2)'}` }}>
+                <div className="flex-1 flex flex-col gap-2 overflow-y-auto lg:overflow-hidden">
+                    <div className={`flex-1 min-h-[50vh] lg:min-h-0 rounded flex flex-col relative overflow-hidden transition-all duration-300 ${isSignal ? 'bg-black/60 shadow-inner' : 'bg-[#111821]'} ${radarMode === 'overloading' ? 'animate-[screen-shake_0.2s_infinite]' : ''}`} style={{ border: `1px solid ${isSignal ? 'rgba(220,38,38,0.4)' : 'rgba(25,120,229,0.2)'}` }}>
                         <div className={`absolute top-[-1px] left-[-1px] w-[10px] h-[10px] border-t-2 border-l-2 ${isSignal ? 'border-red-600' : 'border-[#1978e5]'}`}></div>
                         <div className={`absolute top-[-1px] right-[-1px] w-[10px] h-[10px] border-t-2 border-r-2 ${isSignal ? 'border-red-600' : 'border-[#1978e5]'}`}></div>
                         <div className={`absolute bottom-[-1px] left-[-1px] w-[10px] h-[10px] border-b-2 border-l-2 ${isSignal ? 'border-red-600' : 'border-[#1978e5]'}`}></div>
@@ -131,35 +157,42 @@ export default function ArmoniaPage() {
                         </div>
 
                         {/* Radar Map */}
-                        <div className="flex-1 relative bg-black/40 overflow-hidden">
+                        <div className={`flex-1 relative bg-black/40 overflow-hidden transition-opacity duration-500 ${radarMode === 'silencing' ? 'opacity-20' : 'opacity-100'}`}>
                             {/* Coordinate markers */}
                             <div className="absolute top-4 left-4 font-mono text-[9px] text-[#1978e5]/60">
                                 LAT: 40.7128<br />LNG: -74.0060
                             </div>
 
-                            {/* Concentric circles */}
+                            {/* Concentric circles and rotating scanner */}
                             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                <div className={`w-96 h-96 rounded-full border flex items-center justify-center ${isSignal ? 'border-red-500/10' : 'border-[#1978e5]/20'}`}>
-                                    <div className={`w-64 h-64 rounded-full border flex items-center justify-center ${isSignal ? 'border-red-500/20' : 'border-[#1978e5]/40'}`}>
-                                        <div className={`w-32 h-32 rounded-full border flex items-center justify-center ${isSignal ? 'border-red-500/40 animate-pulse' : 'border-[#1978e5]/60'}`}>
-                                            <div className={`w-1 h-1 rounded-full shadow-[0_0_10px_currentColor] ${isSignal ? 'bg-red-500 text-red-500' : 'bg-[#1978e5] text-[#1978e5]'}`}></div>
+                                <div className={`w-96 h-96 rounded-full border flex items-center justify-center relative transition-all duration-1000 ${isSignal ? 'border-red-500/10' : 'border-[#1978e5]/20'} ${radarMode === 'boosting' ? 'scale-110 border-opacity-60' : 'scale-100'}`}>
+                                    {/* Rotating Scanner Line */}
+                                    <div className={`absolute w-1/2 h-1 top-1/2 left-1/2 origin-left ${isSignal ? 'bg-gradient-to-r from-red-600 to-transparent' : 'bg-gradient-to-r from-[#1978e5] to-transparent'}`}
+                                        style={{
+                                            animation: `spin ${radarMode === 'scanning' ? '1s' : '4s'} linear infinite`,
+                                            opacity: radarMode === 'silencing' ? 0 : 1
+                                        }}></div>
+
+                                    <div className={`w-64 h-64 rounded-full border flex items-center justify-center transition-all duration-1000 ${isSignal ? 'border-red-500/20' : 'border-[#1978e5]/40'} ${radarMode === 'boosting' ? 'border-opacity-80' : ''}`}>
+                                        <div className={`w-32 h-32 rounded-full border flex items-center justify-center transition-all duration-1000 ${isSignal ? 'border-red-500/40' : 'border-[#1978e5]/60'} ${radarMode === 'boosting' ? 'animate-pulse scale-125' : ''}`}>
+                                            <div className={`w-1 h-1 rounded-full shadow-[0_0_10px_currentColor] transition-all duration-500 ${isSignal ? 'bg-red-500 text-red-500' : 'bg-[#1978e5] text-[#1978e5]'} ${radarMode === 'boosting' ? 'scale-[10] shadow-[0_0_30px_currentColor]' : 'scale-1'}`}></div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Heatmap blobs */}
-                            <div className="absolute top-1/3 left-1/4 w-24 h-24 bg-[#1978e5]/20 rounded-full blur-xl animate-pulse"></div>
-                            <div className="absolute bottom-1/4 right-1/3 w-32 h-32 bg-[#1978e5]/10 rounded-full blur-2xl"></div>
-                            <div className="absolute top-1/2 right-1/4 w-16 h-16 bg-red-500/20 rounded-full blur-xl animate-pulse"></div>
+                            <div className={`absolute top-1/3 left-1/4 w-24 h-24 bg-[#1978e5]/20 rounded-full blur-xl animate-pulse transition-opacity ${radarMode === 'silencing' ? 'opacity-0' : 'opacity-100'}`}></div>
+                            <div className={`absolute bottom-1/4 right-1/3 w-32 h-32 bg-[#1978e5]/10 rounded-full blur-2xl transition-opacity ${radarMode === 'silencing' ? 'opacity-0' : 'opacity-100'}`}></div>
+                            <div className={`absolute top-1/2 right-1/4 w-16 h-16 bg-red-500/20 rounded-full blur-xl animate-pulse transition-opacity ${radarMode === 'silencing' ? 'opacity-0' : 'opacity-100'}`}></div>
 
                             {/* Citizens */}
-                            <div className="absolute top-[45%] left-[30%]">
-                                <div className="w-2 h-2 rounded-full bg-[#1978e5] shadow-[0_0_8px_#1978e5]"></div>
+                            <div className={`absolute top-[45%] left-[30%] transition-opacity ${radarMode === 'silencing' ? 'opacity-0' : 'opacity-100'}`}>
+                                <div className={`w-2 h-2 rounded-full bg-[#1978e5] shadow-[0_0_8px_#1978e5] ${radarMode === 'overloading' ? 'animate-ping' : ''}`}></div>
                                 <div className="absolute -top-6 -left-2 bg-black/80 border border-[#1978e5]/40 px-1 text-[8px] font-mono whitespace-nowrap">ORD-ID: 8829-X</div>
                             </div>
-                            <div className="absolute bottom-[35%] right-[40%]">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-red-500">
+                            <div className={`absolute bottom-[35%] right-[40%] transition-all duration-300 ${radarMode === 'silencing' ? 'opacity-0' : 'opacity-100'} ${radarMode === 'overloading' ? 'scale-150 rotate-12 translate-x-10' : ''}`}>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className={`w-4 h-4 text-red-500 ${radarMode === 'overloading' ? 'animate-pulse' : ''}`}>
                                     <path fillRule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.345 0-2.189-1.458-1.515-2.625L8.485 2.495z" clipRule="evenodd" />
                                 </svg>
                                 <div className="absolute -top-6 -left-2 bg-red-500/80 border border-red-500 px-1 text-[8px] font-mono whitespace-nowrap text-white">ANOMALY: 4.2%</div>
@@ -168,16 +201,63 @@ export default function ArmoniaPage() {
 
                         {/* Telemetry footer */}
                         <div className="h-10 bg-black/60 border-t border-[#1978e5]/10 flex items-center px-4 gap-8 font-mono text-[10px] text-[#1978e5]/80 shrink-0">
-                            <span className="hidden md:flex gap-2">SIGNAL: <span className="text-white">STABLE (9.8 Gbps)</span></span>
+                            <span className="hidden md:flex gap-2">SIGNAL: <span className="text-white">{radarMode === 'overloading' ? 'ERR_OVERFLOW' : 'STABLE (9.8 Gbps)'}</span></span>
                             <span className="hidden md:flex gap-2">ENCRYPTION: <span className="text-white">QUANTUM_L6</span></span>
-                            <span className="flex gap-2">NODES: <span className="text-white">2,842 ONLINE</span></span>
+                            <span className="flex gap-2">MODE: <span className={radarMode !== 'idle' ? 'text-red-500 font-bold' : 'text-white'}>{radarMode.toUpperCase()}</span></span>
                             <div className="ml-auto flex items-center gap-2">
                                 <div className="h-2 w-24 bg-white/5 rounded-full">
-                                    <div className="h-full w-2/3 bg-[#1978e5] rounded-full"></div>
+                                    <div className={`h-full bg-[#1978e5] rounded-full transition-all duration-500`} style={{ width: radarMode === 'scanning' ? '100%' : '66%' }}></div>
                                 </div>
-                                <span>SYNCING...</span>
+                                <span>{radarMode === 'idle' ? 'SYNCING...' : 'ACTIVE'}</span>
                             </div>
                         </div>
+                    </div>
+
+                    {/* Mobile Only: Controls Panel */}
+                    <div className="lg:hidden flex flex-col gap-3 bg-[#111821]/80 backdrop-blur rounded p-4 border border-[#1978e5]/20 shrink-0">
+                        <div className="flex justify-between items-center mb-1">
+                            <span className="text-[10px] font-black uppercase tracking-widest">{isSignal ? 'SABOTAJE OMNI' : 'Controles OMNI'}</span>
+                            <div className={`w-2 h-2 rounded-full animate-ping ${isSignal ? 'bg-red-500' : 'bg-[#1978e5]'}`}></div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2">
+                            <TerminalButton isCompromised={isSignal} onClick={() => handleRadarAction("scanning")}>
+                                <div className="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3 h-3">
+                                        <path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clipRule="evenodd" />
+                                    </svg>
+                                    <span>{isSignal ? 'ESCANEAR' : 'VIGILAR'}</span>
+                                </div>
+                            </TerminalButton>
+                            <TerminalButton isCompromised={isSignal} onClick={() => handleRadarAction("boosting")}>
+                                <div className="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3 h-3">
+                                        <path d="M11.983 1.907a.75.75 0 00-1.292-.657l-8.5 9.5A.75.75 0 002.75 12h6.572l-1.305 6.093a.75.75 0 001.292.657l8.5-9.5A.75.75 0 0017.25 8h-6.572l1.305-6.093z" />
+                                    </svg>
+                                    <span>{isSignal ? 'IMPULSAR' : 'OPTIMIZAR'}</span>
+                                </div>
+                            </TerminalButton>
+                            <TerminalButton isCompromised={isSignal} variant="danger" onClick={() => handleRadarAction("overloading")}>
+                                <div className="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3">
+                                        <path fillRule="evenodd" d="M12.964 2.815a.75.75 0 010 1.126l-4.473 4.062a.75.75 0 01-1.012 0l-4.473-4.062a.75.75 0 010-1.126l4.473-4.062a.75.75 0 011.012 0l4.473 4.062zm-.5 10.5a.75.75 0 010 1.126l-4.473 4.062a.75.75 0 01-1.012 0l-4.473-4.062a.75.75 0 010-1.126l4.473-4.062a.75.75 0 011.012 0l4.473 4.062z" clipRule="evenodd" />
+                                    </svg>
+                                    <span>{isSignal ? 'SABOTEAR' : 'ALINEAR'}</span>
+                                </div>
+                            </TerminalButton>
+                            <TerminalButton variant="secondary" isCompromised={isSignal} onClick={() => handleRadarAction("silencing")}>
+                                <div className="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3 h-3">
+                                        <path d="M9.547 3.062A.75.75 0 0110 3.75v12.5a.75.75 0 01-1.264.546L5.203 13.5H2.667a.75.75 0 01-.7-.48A6.985 6.985 0 011.5 10.5c0-.851.152-1.666.43-2.42a.75.75 0 01.7-.58h2.573l3.533-3.296a.75.75 0 01.811-.142zM13.28 7.22a.75.75 0 10-1.06 1.06L13.94 10l-1.72 1.72a.75.75 0 001.06 1.06L15 11.06l1.72 1.72a.75.75 0 101.06-1.06L16.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L15 8.94l-1.72-1.72z" />
+                                    </svg>
+                                    <span>{isSignal ? 'SIGILO' : 'SILENCIAR'}</span>
+                                </div>
+                            </TerminalButton>
+                        </div>
+
+                        <TerminalButton isCompromised={isSignal} onClick={() => handleRadarAction("scanning")}>
+                            {isSignal ? '⚡ ROMPE EL SILENCIO ⚡' : 'Intervención Inmediata'}
+                        </TerminalButton>
                     </div>
                 </div>
 
@@ -219,8 +299,8 @@ export default function ArmoniaPage() {
                                 <span className="text-[9px] font-mono text-[#1978e5] uppercase">Escaneando red...</span>
                             </div>
                             <div className="flex gap-2">
-                                <button className="flex-1 py-1.5 border border-[#1978e5]/40 text-[9px] font-bold uppercase tracking-wider rounded text-[#1978e5] hover:bg-[#1978e5] hover:text-white transition-all">Limpiar Log</button>
-                                <button className="flex-1 py-1.5 border border-[#1978e5]/40 text-[9px] font-bold uppercase tracking-wider rounded text-[#1978e5] hover:bg-[#1978e5] hover:text-white transition-all">Exportar</button>
+                                <TerminalButton variant="secondary" isCompromised={isSignal}>Limpiar Log</TerminalButton>
+                                <TerminalButton variant="secondary" isCompromised={isSignal}>Exportar</TerminalButton>
                             </div>
                         </div>
                     </div>
@@ -229,30 +309,48 @@ export default function ArmoniaPage() {
                     <div className="bg-[#111821] rounded p-4 flex flex-col gap-3" style={{ border: "1px solid rgba(25,120,229,0.2)" }}>
                         <div className="flex justify-between items-center">
                             <span className="text-[10px] font-black uppercase tracking-widest">Controles OMNI</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-white/40">
-                                <path fillRule="evenodd" d="M7.84 1.804A1 1 0 018.82 1h2.36a1 1 0 01.98.804l.331 1.652a6.993 6.993 0 011.929 1.115l1.598-.54a1 1 0 011.186.447l1.18 2.044a1 1 0 01-.205 1.251l-1.267 1.113a7.047 7.047 0 010 2.228l1.267 1.113a1 1 0 01.206 1.25l-1.18 2.045a1 1 0 01-1.187.447l-1.598-.54a6.993 6.993 0 01-1.929 1.115l-.33 1.652a1 1 0 01-.98.804H8.82a1 1 0 01-.98-.804l-.331-1.652a6.993 6.993 0 01-1.929-1.115l-1.598.54a1 1 0 01-1.186-.447l-1.18-2.044a1 1 0 01.205-1.251l1.267-1.114a7.05 7.05 0 010-2.227L1.821 7.773a1 1 0 01-.206-1.25l1.18-2.045a1 1 0 011.187-.447l1.598.54A6.993 6.993 0 017.51 3.456l.33-1.652zM10 13a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd" />
-                            </svg>
+                            <div className={`w-2 h-2 rounded-full animate-ping ${isSignal ? 'bg-red-500' : 'bg-[#1978e5]'}`}></div>
                         </div>
                         <div className="grid grid-cols-2 gap-2">
-                            <button className="flex items-center justify-center gap-2 p-2 bg-[#1978e5]/10 border border-[#1978e5]/20 rounded hover:bg-[#1978e5]/20 transition-all">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3 h-3">
-                                    <path d="M11.983 1.907a.75.75 0 00-1.292-.657l-8.5 9.5A.75.75 0 002.75 12h6.572l-1.305 6.093a.75.75 0 001.292.657l8.5-9.5A.75.75 0 0017.25 8h-6.572l1.305-6.093z" />
-                                </svg>
-                                <span className="text-[9px] font-black uppercase tracking-widest">Boost Señal</span>
-                            </button>
-                            <button className="flex items-center justify-center gap-2 p-2 bg-[#111821] border border-white/10 rounded hover:border-[#1978e5]/40 transition-all">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3 h-3">
-                                    <path d="M9.547 3.062A.75.75 0 0110 3.75v12.5a.75.75 0 01-1.264.546L5.203 13.5H2.667a.75.75 0 01-.7-.48A6.985 6.985 0 011.5 10.5c0-.851.152-1.666.43-2.42a.75.75 0 01.7-.58h2.573l3.533-3.296a.75.75 0 01.811-.142zM13.28 7.22a.75.75 0 10-1.06 1.06L13.94 10l-1.72 1.72a.75.75 0 001.06 1.06L15 11.06l1.72 1.72a.75.75 0 101.06-1.06L16.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L15 8.94l-1.72-1.72z" />
-                                </svg>
-                                <span className="text-[9px] font-black uppercase tracking-widest">Silenciar</span>
-                            </button>
+                            <TerminalButton isCompromised={isSignal} onClick={() => handleRadarAction("scanning")}>
+                                <div className="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3 h-3">
+                                        <path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clipRule="evenodd" />
+                                    </svg>
+                                    <span>{isSignal ? 'ESCANEAR' : 'VIGILAR'}</span>
+                                </div>
+                            </TerminalButton>
+                            <TerminalButton isCompromised={isSignal} onClick={() => handleRadarAction("boosting")}>
+                                <div className="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3 h-3">
+                                        <path d="M11.983 1.907a.75.75 0 00-1.292-.657l-8.5 9.5A.75.75 0 002.75 12h6.572l-1.305 6.093a.75.75 0 001.292.657l8.5-9.5A.75.75 0 0017.25 8h-6.572l1.305-6.093z" />
+                                    </svg>
+                                    <span>{isSignal ? 'IMPULSAR' : 'OPTIMIZAR'}</span>
+                                </div>
+                            </TerminalButton>
+                            <TerminalButton isCompromised={isSignal} variant="danger" onClick={() => handleRadarAction("overloading")}>
+                                <div className="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3">
+                                        <path fillRule="evenodd" d="M12.964 2.815a.75.75 0 010 1.126l-4.473 4.062a.75.75 0 01-1.012 0l-4.473-4.062a.75.75 0 010-1.126l4.473-4.062a.75.75 0 011.012 0l4.473 4.062zm-.5 10.5a.75.75 0 010 1.126l-4.473 4.062a.75.75 0 01-1.012 0l-4.473-4.062a.75.75 0 010-1.126l4.473-4.062a.75.75 0 011.012 0l4.473 4.062z" clipRule="evenodd" />
+                                    </svg>
+                                    <span>{isSignal ? 'SABOTEAR' : 'ALINEAR'}</span>
+                                </div>
+                            </TerminalButton>
+                            <TerminalButton variant="secondary" isCompromised={isSignal} onClick={() => handleRadarAction("silencing")}>
+                                <div className="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3 h-3">
+                                        <path d="M9.547 3.062A.75.75 0 0110 3.75v12.5a.75.75 0 01-1.264.546L5.203 13.5H2.667a.75.75 0 01-.7-.48A6.985 6.985 0 011.5 10.5c0-.851.152-1.666.43-2.42a.75.75 0 01.7-.58h2.573l3.533-3.296a.75.75 0 01.811-.142zM13.28 7.22a.75.75 0 10-1.06 1.06L13.94 10l-1.72 1.72a.75.75 0 001.06 1.06L15 11.06l1.72 1.72a.75.75 0 101.06-1.06L16.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L15 8.94l-1.72-1.72z" />
+                                    </svg>
+                                    <span>{isSignal ? 'SIGILO' : 'SILENCIAR'}</span>
+                                </div>
+                            </TerminalButton>
                         </div>
                     </div>
                 </div>
             </main>
 
             {/* Footer */}
-            <footer className={`h-8 border-t px-6 flex items-center justify-between text-[10px] font-mono relative z-20 shrink-0 transition-colors ${isSignal ? 'bg-black border-red-500/30 text-red-500/60' : 'bg-[#111821]/90 border-[#1978e5]/20 text-[#1978e5]/60'}`}>
+            <footer className={`h-8 border-t px-6 hidden md:flex items-center justify-between text-[10px] font-mono relative z-20 shrink-0 transition-colors ${isSignal ? 'bg-black border-red-500/30 text-red-500/60' : 'bg-[#111821]/90 border-[#1978e5]/20 text-[#1978e5]/60'}`}>
                 <div className="flex gap-6">
                     <span>{isSignal ? 'CANAL_ZERO: SHERWOOD_v1.0' : 'THREAD_RUNNING: ARMONIA_CORE_v4.2'}</span>
                     <span className="hidden md:inline">{isSignal ? 'VERDAD: REVELÁNDOSE...' : 'PROTOCOLO_7B: FASES_1-3_ACTIVAS'}</span>
