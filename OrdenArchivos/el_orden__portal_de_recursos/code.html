@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EL ORDEN | PORTAL DE RECURSOS Y DIRECTIVAS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1978e5",
+                        "danger": "#e51919",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#0a0a0c",
+                        "surface-dark": "#111821",
+                        "border-dark": "#243447"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scrollbar-width: thin;
+            scrollbar-color: #243447 #0a0a0c;
+        }
+        .terminal-grid {
+            background-image: radial-gradient(circle, #1978e5 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center;
+            opacity: 0.05;
+        }
+        .scanline {
+            background: linear-gradient(to bottom, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+        .bracket-border {
+            position: relative;
+        }
+        .bracket-border::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 10px; height: 10px;
+            border-top: 2px solid #1978e5; border-left: 2px solid #1978e5;
+        }
+        .bracket-border::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0; width: 10px; height: 10px;
+            border-bottom: 2px solid #1978e5; border-right: 2px solid #1978e5;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-display selection:bg-primary/40">
+<div class="fixed inset-0 terminal-grid pointer-events-none"></div>
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-border-dark px-6 py-3">
+<div class="max-w-[1600px] mx-auto flex items-center justify-between">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined text-3xl font-bold">account_tree</span>
+<h2 class="text-xl font-black tracking-tighter uppercase">El Orden <span class="text-slate-500 font-mono text-xs ml-2">TERMINAL v4.02</span></h2>
+</div>
+<nav class="hidden md:flex gap-6 border-l border-border-dark pl-6">
+<a class="text-xs font-bold tracking-widest text-primary uppercase" href="#">Directivas</a>
+<a class="text-xs font-bold tracking-widest text-slate-500 hover:text-white uppercase transition-colors" href="#">Estado</a>
+<a class="text-xs font-bold tracking-widest text-slate-500 hover:text-white uppercase transition-colors" href="#">Historial</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-dark/50 border border-border-dark rounded px-3 py-1 gap-3">
+<span class="text-[10px] font-mono text-primary uppercase">ID: 77-B</span>
+<div class="size-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_#1978e5]"></div>
+<span class="text-[10px] font-mono text-slate-400">NET_ACTIVA</span>
+</div>
+<div class="flex gap-2 border-l border-border-dark pl-4">
+<button class="p-2 hover:bg-surface-dark rounded-lg transition-colors text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-dark rounded-lg transition-colors text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="size-9 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center overflow-hidden">
+<img class="size-full object-cover" data-alt="User avatar for security personal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKEIFSgC--rsN-XAlVzOM3FPW_L1A3GbK3nbD2FE8CLNXH0Ybi0J3ei5ww888Ce4gnCthOeSXZVQ_thMotHGDy0ZVdC4V0dgMs9ln9wYSNn-FHvbMLxzjtxsjjdwutZAQGbQBBIXPmBYTOhxC3dx4zh2Cy4ecNz5VJB_afxObfX2FM06OpyMz59Bi2qFJkbV9Esmk0RnfR4YR0RHlZ6CHZgVPlnaMtShTFY8kmwUMPb7_vya4iJMBoHolBdOlHK0254aTpiCOhQVg"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col lg:flex-row max-w-[1600px] mx-auto w-full p-6 gap-6 relative">
+<!-- Sidebar: Compliance Metrics -->
+<aside class="w-full lg:w-80 flex flex-col gap-6 order-2 lg:order-1">
+<div class="bg-surface-dark/40 border border-border-dark rounded-xl p-5 flex flex-col gap-6 bracket-border">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold tracking-widest uppercase text-slate-400">Métricas de Control</h3>
+<span class="material-symbols-outlined text-primary text-sm">analytics</span>
+</div>
+<!-- Harmony Gauge -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<span class="text-[10px] uppercase font-bold tracking-tighter text-slate-500">Nivel de Armonía</span>
+<span class="text-xl font-black text-primary">98.4%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary shadow-[0_0_10px_#1978e5]" style="width: 98.4%"></div>
+</div>
+<p class="text-[10px] text-primary/60 font-mono">+1.2% ESTABILIDAD INCREMENTAL</p>
+</div>
+<!-- Network Status -->
+<div class="space-y-3 pt-4 border-t border-border-dark/50">
+<div class="flex justify-between items-end">
+<span class="text-[10px] uppercase font-bold tracking-tighter text-slate-500">Estado de la Red</span>
+<span class="text-sm font-bold text-emerald-500 uppercase">Estable</span>
+</div>
+<div class="flex gap-1 h-8 items-end">
+<div class="w-2 bg-primary/20 h-1/2"></div>
+<div class="w-2 bg-primary/40 h-3/4"></div>
+<div class="w-2 bg-primary/60 h-2/3"></div>
+<div class="w-2 bg-primary/80 h-full"></div>
+<div class="w-2 bg-primary h-5/6"></div>
+<div class="w-2 bg-primary h-full"></div>
+<div class="w-2 bg-primary/40 h-2/3"></div>
+<div class="w-2 bg-primary/20 h-1/2"></div>
+<div class="w-2 bg-primary/40 h-3/4"></div>
+<div class="w-2 bg-primary/60 h-2/3"></div>
+</div>
+</div>
+<!-- Conduct Summary -->
+<div class="space-y-2 pt-4 border-t border-border-dark/50">
+<span class="text-[10px] uppercase font-bold tracking-tighter text-slate-500 block mb-3">Directivas de Conducta</span>
+<div class="flex items-center gap-3 bg-surface-dark p-2 rounded border border-border-dark/50">
+<span class="material-symbols-outlined text-amber-500 text-sm">warning</span>
+<span class="text-[11px] font-medium">Revisión de Lealtad Pendiente</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-dark p-2 rounded border border-border-dark/50">
+<span class="material-symbols-outlined text-primary text-sm">verified_user</span>
+<span class="text-[11px] font-medium">Protocolos de Silencio Activos</span>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-6">
+<button class="w-full bg-danger hover:bg-danger/90 text-white font-black py-6 rounded-xl flex flex-col items-center justify-center gap-1 shadow-lg shadow-danger/20 transition-transform active:scale-95 group relative overflow-hidden">
+<div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="text-xs tracking-[0.4em] uppercase opacity-70">Mandato Supremo</span>
+<span class="text-3xl tracking-tighter">OBEDECER</span>
+<span class="material-symbols-outlined mt-2 text-4xl opacity-50 group-hover:scale-110 transition-transform">fingerprint</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<section class="flex-1 flex flex-col gap-6 order-1 lg:order-2">
+<!-- Header Title -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="text-xs font-mono text-primary mb-1 block">SISTEMA_CENTRAL / RECURSOS</span>
+<h1 class="text-4xl font-black uppercase tracking-tighter">Portal de Recursos y Directivas</h1>
+</div>
+<div class="flex bg-surface-dark border border-border-dark rounded-lg p-1">
+<button class="px-4 py-2 bg-primary text-white text-xs font-bold rounded">GRID</button>
+<button class="px-4 py-2 text-slate-500 text-xs font-bold rounded">LIST</button>
+</div>
+</div>
+<!-- Central Broadcast Monitor -->
+<div class="relative aspect-video lg:aspect-[21/9] bg-black rounded-xl border border-border-dark overflow-hidden group">
+<div class="absolute inset-0 scanline z-10 opacity-30"></div>
+<div class="absolute top-4 left-4 z-20 flex items-center gap-2 bg-danger/80 text-[10px] text-white px-2 py-0.5 rounded uppercase font-bold animate-pulse">
+<span class="size-1.5 rounded-full bg-white"></span> Transmisión en Vivo
+                </div>
+<div class="absolute bottom-0 left-0 right-0 p-6 z-20 bg-gradient-to-t from-black to-transparent">
+<p class="text-primary font-mono text-xs mb-1 tracking-widest uppercase">Canal de Unidad 01</p>
+<h2 class="text-2xl font-bold uppercase tracking-tight text-white italic">"Vigilancia es Cuidado, Silencio es Fuerza"</h2>
+</div>
+<!-- Simulating IMAGE_10 with a placeholder styled like a TV stack -->
+<div class="absolute inset-0 flex items-center justify-center bg-zinc-900 overflow-hidden">
+<img class="w-full h-full object-cover opacity-60 grayscale hover:grayscale-0 transition-all duration-700" data-alt="Stack of vintage television monitors displaying distorted blue graphics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqYsbAiSdw7_V2vy74-6Cm5tl-MV66Ht_BXZ--IQ1mC-ri4runSSD2uK3wKXQcxeWKSOk1XNdgzM9vXgz0D7PVCPIWLWWgPZVg2LhuNowFax_17dAi6faovAXKVCklLHQGPDaj2dxYD1tUaVWwFJoJIDormdibwv_mc3zLxZ4J7srO0KKuAmCB-UDystFqhYp22pZlEvuNBNcH7AvgDHSMMv7gUME8BSR7Sb1Pn4uw7SyR9Dbcwoo2EJaOMirMJtAPx8JMM7wlYkg"/>
+</div>
+<div class="absolute inset-0 border-[20px] border-black/20 pointer-events-none"></div>
+</div>
+<!-- Documents Resource Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+<!-- Document Card 1 -->
+<div class="bg-surface-dark/40 border border-border-dark p-5 rounded-lg group hover:border-primary/50 transition-all relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary">download</span>
+</div>
+<div class="flex items-start gap-4 mb-4">
+<div class="size-12 rounded bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">description</span>
+</div>
+<div>
+<h4 class="font-bold text-sm uppercase tracking-tight">Protocolo de Silencio</h4>
+<p class="text-[10px] text-slate-500 font-mono mt-1 uppercase">REF: ORDEN-99-ALPHA</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 mb-4 line-clamp-2">Directivas obligatorias sobre la comunicación en espacios públicos y la mitigación de ruidos no autorizados.</p>
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[9px] font-bold uppercase border border-primary/20">Clasificado</span>
+<button class="text-[10px] font-black uppercase tracking-widest text-primary hover:underline underline-offset-4">Acceder</button>
+</div>
+</div>
+<!-- Document Card 2 -->
+<div class="bg-surface-dark/40 border border-border-dark p-5 rounded-lg group hover:border-primary/50 transition-all relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary">download</span>
+</div>
+<div class="flex items-start gap-4 mb-4">
+<div class="size-12 rounded bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">visibility</span>
+</div>
+<div>
+<h4 class="font-bold text-sm uppercase tracking-tight">Manual de Vigilancia</h4>
+<p class="text-[10px] text-slate-500 font-mono mt-1 uppercase">REF: EYE-SEC-402</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 mb-4 line-clamp-2">Guía técnica para el mantenimiento de terminales domésticas y el reporte de anomalías visuales.</p>
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[9px] font-bold uppercase border border-primary/20">Nivel 2</span>
+<button class="text-[10px] font-black uppercase tracking-widest text-primary hover:underline underline-offset-4">Acceder</button>
+</div>
+</div>
+<!-- Document Card 3 -->
+<div class="bg-surface-dark/40 border border-border-dark p-5 rounded-lg group hover:border-primary/50 transition-all relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary">download</span>
+</div>
+<div class="flex items-start gap-4 mb-4">
+<div class="size-12 rounded bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">gavel</span>
+</div>
+<div>
+<h4 class="font-bold text-sm uppercase tracking-tight">Estatutos de Lealtad</h4>
+<p class="text-[10px] text-slate-500 font-mono mt-1 uppercase">REF: LAW-CORE-001</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 mb-4 line-clamp-2">Marco legal sobre la devoción al sistema y las consecuencias de la desviación ideológica.</p>
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-danger/10 text-danger text-[9px] font-bold uppercase border border-danger/20">Obligatorio</span>
+<button class="text-[10px] font-black uppercase tracking-widest text-primary hover:underline underline-offset-4">Acceder</button>
+</div>
+</div>
+<!-- Document Card 4 -->
+<div class="bg-surface-dark/40 border border-border-dark p-5 rounded-lg group hover:border-primary/50 transition-all relative overflow-hidden">
+<div class="flex items-start gap-4 mb-4">
+<div class="size-12 rounded bg-slate-800/50 flex items-center justify-center text-slate-600 italic font-mono text-xs">
+                            LOCK
+                        </div>
+<div>
+<h4 class="font-bold text-sm uppercase tracking-tight text-slate-600">Protocolos Omega</h4>
+<p class="text-[10px] text-slate-700 font-mono mt-1 uppercase">REF: REDACTED</p>
+</div>
+</div>
+<p class="text-xs text-slate-700 mb-4 line-clamp-2">Acceso restringido. Solo para personal de comando superior.</p>
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-slate-700 text-sm">lock</span>
+<span class="text-[10px] font-black uppercase text-slate-700">BLOQUEADO</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer HUD Elements -->
+<footer class="mt-auto border-t border-border-dark px-6 py-4 bg-background-dark flex flex-wrap justify-between items-center gap-4 text-[10px] font-mono text-slate-500 uppercase">
+<div class="flex gap-6">
+<span class="flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-primary"></span>
+                Sincronización de Red: Activa
+            </span>
+<span class="flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-primary"></span>
+                Hash: 0x9f2a_b7c4_8812
+            </span>
+</div>
+<div class="text-right">
+<span>TERMINAL ID: 77-B-NODE_VIGILANCIA</span>
+<span class="ml-4 opacity-50">© EL ORDEN - TODOS LOS DERECHOS RESERVADOS</span>
+</div>
+</footer>
+<!-- HUD Overlay Corners -->
+<div class="fixed top-0 left-0 p-4 pointer-events-none opacity-20 hidden xl:block">
+<div class="text-[10px] font-mono leading-tight">
+            SCAN_LAT: 34.0522 N<br/>
+            SCAN_LNG: 118.2437 W<br/>
+            ALTITUDE: 142m
+        </div>
+</div>
+<div class="fixed bottom-0 right-0 p-4 pointer-events-none opacity-20 hidden xl:block">
+<div class="text-[10px] font-mono text-right leading-tight">
+            FRAME_BUFFER: 0.002ms<br/>
+            VRAM_LOAD: 12%<br/>
+            SYSLOG: OK
+        </div>
+</div>
+</body></html>

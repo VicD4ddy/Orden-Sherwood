@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terminal de Mando Central - El Orden</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1978e5",
+                        "accent-red": "#ff4d4d",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#0a0c10",
+                        "surface": "#161b22",
+                        "border-color": "#243447"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["Monaco", "Consolas", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(25, 120, 229, 0.2);
+            position: absolute;
+            top: 0;
+            z-index: 10;
+        }
+        .grid-bg {
+            background-image: radial-gradient(circle, #243447 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-300 overflow-hidden h-screen flex flex-col">
+<!-- Header / System Status Bar -->
+<header class="h-16 border-b border-border-color bg-surface/50 backdrop-blur-md flex items-center justify-between px-6 z-50">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<div class="text-accent-red">
+<span class="material-symbols-outlined text-3xl font-bold" style="font-variation-settings: 'FILL' 1">visibility</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-lg font-black tracking-tighter leading-none">EL ORDEN</h1>
+<span class="text-[10px] text-primary font-mono tracking-widest uppercase">Mando Central v9.4.2</span>
+</div>
+</div>
+<div class="h-8 w-px bg-border-color"></div>
+<div class="hidden md:flex flex-col">
+<span class="text-xs font-semibold text-slate-500 uppercase">Estado Global</span>
+<span class="text-xs text-green-500 flex items-center gap-1">
+<span class="size-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                    SISTEMAS OPERATIVOS
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-8 font-mono text-sm">
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-slate-500">COORDENADAS TERMINAL</span>
+<span class="text-white">40.4168° N, 3.7038° W</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-slate-500">HORA DEL SISTEMA</span>
+<span class="text-white tracking-widest">23:54:12 UTC</span>
+</div>
+<button class="bg-accent-red/10 border border-accent-red/30 text-accent-red px-4 py-1.5 rounded-sm hover:bg-accent-red/20 transition-all text-xs font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">potted_plant</span>
+                PROTOCOLO DE EMERGENCIA
+            </button>
+</div>
+</header>
+<main class="flex-1 flex overflow-hidden">
+<!-- Sidebar: Identity Verification -->
+<aside class="w-72 border-r border-border-color bg-surface/30 flex flex-col p-4 gap-6">
+<div class="relative group">
+<div class="absolute -inset-0.5 bg-primary/20 rounded-lg blur opacity-30"></div>
+<div class="relative flex flex-col gap-4 bg-surface border border-border-color p-4 rounded-lg">
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-primary font-mono font-bold tracking-tighter">ID OPERATIVO</span>
+<span class="material-symbols-outlined text-primary text-sm">verified_user</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="relative">
+<img class="size-24 rounded-full border-2 border-primary grayscale hover:grayscale-0 transition-all cursor-crosshair" data-alt="Retrato de perfil de un oficial de seguridad de alto rango" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvOjGbAxNzQ9QFeIJupk23tNi3Lmy2l2WVn-Rn_pD3uKoKw8xPUAEH1q63QRRvNwC033UHpVwiUAbGiPsDsHXsAqAumeJUAT5sVHDmpUmdmPTlKI3sNWyKdUI3d0BsvgHJKeZjcjkE7u_khWSMMD7BXhofVwKuH32bO53LBV6My-fdk0X8e7H7OyrQVcfMmMZGDM8lEoTgYgXbMeOxxvNlefn_4AzuTyOBPruOF3SIiQ_mdXwUeyV0dOq6c0f1SRjjbgwJNFc3e54"/>
+<div class="absolute inset-0 rounded-full border border-primary/50 animate-ping opacity-20"></div>
+</div>
+<div class="text-center">
+<h3 class="text-white font-bold text-base leading-tight">MARCUS VALERIUS</h3>
+<p class="text-slate-500 text-xs font-mono">ID: EO-7742-ALPHA</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-2">
+<div class="bg-background-dark p-2 border border-border-color rounded">
+<span class="block text-[8px] text-slate-500">RANGO</span>
+<span class="text-xs text-white font-bold">LEGADO III</span>
+</div>
+<div class="bg-background-dark p-2 border border-border-color rounded">
+<span class="block text-[8px] text-slate-500">ACCESO</span>
+<span class="text-xs text-primary font-bold">NIVEL 5</span>
+</div>
+</div>
+<div class="h-20 bg-background-dark border border-border-color rounded flex items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/5 opacity-50"></div>
+<span class="material-symbols-outlined text-3xl text-primary opacity-40 group-hover:scale-110 transition-transform">fingerprint</span>
+<div class="absolute top-0 left-0 w-full h-0.5 bg-primary/40 animate-bounce mt-4 shadow-[0_0_10px_#1978e5]"></div>
+<span class="absolute bottom-1 right-2 text-[8px] font-mono text-primary/60">BIOMETRÍA OK</span>
+</div>
+</div>
+</div>
+<!-- Navigation Menu -->
+<nav class="flex flex-col gap-1">
+<span class="text-[10px] text-slate-500 font-bold mb-2 ml-2 tracking-widest">NAVEGACIÓN</span>
+<a class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-white text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-xl">grid_view</span>
+                    MAPA TÁCTICO
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-slate-400 hover:bg-surface hover:text-white transition-all text-sm font-medium border border-transparent hover:border-border-color" href="#">
+<span class="material-symbols-outlined text-xl">group</span>
+                    OPERATIVOS
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-slate-400 hover:bg-surface hover:text-white transition-all text-sm font-medium border border-transparent hover:border-border-color" href="#">
+<span class="material-symbols-outlined text-xl">settings_input_component</span>
+                    LOGÍSTICA
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-slate-400 hover:bg-surface hover:text-white transition-all text-sm font-medium border border-transparent hover:border-border-color" href="#">
+<span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+                    SEGURIDAD
+                </a>
+</nav>
+<div class="mt-auto p-4 bg-accent-red/5 border border-accent-red/20 rounded-lg">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-accent-red text-lg">warning</span>
+<span class="text-xs font-bold text-accent-red">ALERTA DE SECTOR</span>
+</div>
+<p class="text-[10px] text-slate-400 leading-relaxed uppercase">Actividad no autorizada detectada en Sector Omega. Despliegue inmediato sugerido.</p>
+</div>
+</aside>
+<!-- Main Content: Tactical Map -->
+<section class="flex-1 flex flex-col bg-background-dark grid-bg relative">
+<div class="p-6 border-b border-border-color flex justify-between items-center bg-surface/20 backdrop-blur-sm">
+<div>
+<h2 class="text-2xl font-black text-white tracking-tight">MAPA TÁCTICO DE SECTORES</h2>
+<p class="text-sm text-slate-500">Supervisión en tiempo real de la zona metropolitana central.</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-6 bg-background-dark/80 px-4 py-2 rounded border border-border-color">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold text-slate-400">ACTIVO</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-accent-red animate-pulse"></span>
+<span class="text-[10px] font-bold text-slate-400">CUARENTENA</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-slate-600"></span>
+<span class="text-[10px] font-bold text-slate-400">DESCONECTADO</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Map Visualization -->
+<div class="flex-1 relative overflow-hidden group">
+<!-- Abstract Map Grid Representation -->
+<div class="absolute inset-0 opacity-40">
+<div class="h-full w-full flex items-center justify-center p-12">
+<div class="grid grid-cols-6 grid-rows-6 gap-4 w-full h-full">
+<!-- Tactical Nodes -->
+<div class="col-span-2 row-span-2 border border-primary/40 bg-primary/10 rounded flex items-center justify-center relative overflow-hidden">
+<span class="text-[10px] font-mono absolute top-2 left-2 text-primary">SEC-01 (ALPHA)</span>
+<span class="text-white font-bold opacity-30 text-3xl">ESTABLE</span>
+</div>
+<div class="border border-border-color bg-surface/40 rounded flex items-center justify-center">
+<span class="text-[8px] font-mono text-slate-600">NODE_77</span>
+</div>
+<div class="border border-accent-red/60 bg-accent-red/10 rounded flex items-center justify-center relative animate-pulse">
+<span class="text-[10px] font-mono absolute top-2 left-2 text-accent-red">SEC-04 (OMEGA)</span>
+<span class="material-symbols-outlined text-accent-red">coronavirus</span>
+</div>
+<div class="col-span-2 border border-border-color bg-surface/40 rounded"></div>
+<div class="border border-border-color bg-surface/40 rounded"></div>
+<div class="col-span-3 row-span-2 border border-border-color bg-surface/20 rounded relative">
+<img class="w-full h-full object-cover opacity-20 grayscale blend-screen" data-alt="Mapa táctico esquemático de una ciudad futurista con capas digitales" data-location="Madrid" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhyjEz7V1ScYqach_OZujGjQP416FYIONIQ15SuHejKAuUq4THJUl55IEEM92zr9ZtG5Yu5cYkV4DR0t0Wqjb9rc2areQK_bA4KDIWuw4fU9g2fro24HnS-Ha6wG74apL-URRpBQt0leaTfu9-YK4BJz8zwDlVCGswfo3sxugCU_l9ZLSSXDu0zhdezFFj-eaAfiILu5dixAvWlBp1vQ64e_hGZVWTaUaMQxnU2UmFgSX9v67qJeyoKKXtvf3yynihprqFC1xhllI"/>
+<div class="absolute inset-0 border border-primary/20 pointer-events-none"></div>
+</div>
+<div class="border border-border-color bg-surface/40 rounded"></div>
+<div class="border border-border-color bg-surface/40 rounded"></div>
+<div class="col-span-2 border border-primary/40 bg-primary/10 rounded flex items-center justify-center">
+<span class="text-[10px] font-mono text-primary uppercase">Cúpula Central</span>
+</div>
+<div class="border border-border-color bg-surface/40 rounded"></div>
+<div class="border border-border-color bg-surface/40 rounded"></div>
+<div class="col-span-6 h-px bg-gradient-to-r from-transparent via-border-color to-transparent"></div>
+</div>
+</div>
+</div>
+<!-- HUD Elements -->
+<div class="absolute top-4 right-4 flex flex-col gap-2">
+<button class="size-10 bg-surface border border-border-color text-slate-400 hover:text-white flex items-center justify-center rounded shadow-xl">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+<button class="size-10 bg-surface border border-border-color text-slate-400 hover:text-white flex items-center justify-center rounded shadow-xl">
+<span class="material-symbols-outlined">zoom_out</span>
+</button>
+<button class="size-10 bg-surface border border-border-color text-slate-400 hover:text-white flex items-center justify-center rounded shadow-xl">
+<span class="material-symbols-outlined">layers</span>
+</button>
+</div>
+<div class="absolute bottom-6 left-6 right-6 flex items-end justify-between pointer-events-none">
+<div class="p-4 bg-surface/80 border border-border-color backdrop-blur-md rounded-lg w-64 pointer-events-auto">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-white font-bold text-sm">DETALLES SECTOR</h4>
+<p class="text-[10px] text-primary">ID: BETA-V-99</p>
+</div>
+<span class="text-[10px] font-mono bg-primary/20 text-primary px-2 py-0.5 rounded">ESTABLE</span>
+</div>
+<div class="space-y-3">
+<div>
+<div class="flex justify-between text-[10px] mb-1">
+<span class="text-slate-500">POBLACIÓN</span>
+<span class="text-white">142,883</span>
+</div>
+<div class="w-full h-1 bg-background-dark rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 65%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] mb-1">
+<span class="text-slate-500">NIVEL DE AMENAZA</span>
+<span class="text-white">BAJO (2.1%)</span>
+</div>
+<div class="w-full h-1 bg-background-dark rounded-full overflow-hidden">
+<div class="h-full bg-green-500" style="width: 12%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-2 pointer-events-auto">
+<div class="bg-surface/80 border border-border-color backdrop-blur-md p-3 rounded-lg flex gap-4">
+<div class="flex flex-col">
+<span class="text-[8px] text-slate-500 uppercase">Red de Datos</span>
+<span class="text-xs text-white font-mono">984.2 TB/s</span>
+</div>
+<div class="h-8 w-px bg-border-color"></div>
+<div class="flex flex-col">
+<span class="text-[8px] text-slate-500 uppercase">Carga CPU</span>
+<span class="text-xs text-white font-mono">42%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Command Input Console -->
+<div class="h-12 border-t border-border-color bg-background-dark flex items-center px-4 gap-4 font-mono">
+<span class="text-primary text-sm font-bold animate-pulse">&gt;</span>
+<input class="flex-1 bg-transparent border-none text-primary text-sm focus:ring-0 placeholder:text-primary/30" placeholder="INTRODUCIR DIRECTIVA DE MANDO O CÓDIGO DE SECTOR..." type="text"/>
+<span class="text-[10px] text-slate-600">INPUT_REQ_ID: EO-MARCUS_VAL</span>
+</div>
+</section>
+<!-- Right Sidebar: Process Log -->
+<aside class="w-80 border-l border-border-color bg-surface/30 flex flex-col overflow-hidden">
+<div class="p-4 border-b border-border-color bg-surface/50">
+<h3 class="text-white font-bold text-xs flex items-center gap-2 uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm text-primary">terminal</span>
+                    Registro de Operaciones
+                </h3>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-4 font-mono text-[11px]">
+<div class="space-y-1">
+<span class="text-slate-500 text-[9px]">[23:54:12]</span>
+<p class="text-primary/80">SINC_RED_TERMINADA: Nodo 4A activo.</p>
+</div>
+<div class="space-y-1">
+<span class="text-slate-500 text-[9px]">[23:54:08]</span>
+<p class="text-white">IDENTIFICACIÓN: Operativo Valerius verificado.</p>
+</div>
+<div class="space-y-1">
+<span class="text-slate-500 text-[9px]">[23:53:50]</span>
+<p class="text-accent-red font-bold">ALERTA: Sector Omega en cuarentena (Nivel 4).</p>
+<p class="text-slate-400 pl-4 border-l border-accent-red/30">Causa: Anomalía detectada en el perímetro sur.</p>
+</div>
+<div class="space-y-1">
+<span class="text-slate-500 text-[9px]">[23:52:12]</span>
+<p class="text-slate-400">Actualizando protocolos de seguridad de distrito...</p>
+<div class="flex gap-1">
+<span class="h-1 flex-1 bg-primary/20"></span>
+<span class="h-1 flex-1 bg-primary/20"></span>
+<span class="h-1 flex-1 bg-primary/20"></span>
+<span class="h-1 flex-1 bg-slate-700"></span>
+</div>
+</div>
+<div class="space-y-1">
+<span class="text-slate-500 text-[9px]">[23:50:44]</span>
+<p class="text-primary/80">ACCESO_DATOS: Registro de ciudadanos v8.0 cargado.</p>
+</div>
+<div class="space-y-1 opacity-60">
+<span class="text-slate-500 text-[9px]">[23:48:02]</span>
+<p class="text-slate-400">Escaneo de rutina completado: Sin anomalías.</p>
+</div>
+<div class="space-y-1 opacity-50">
+<span class="text-slate-500 text-[9px]">[23:45:15]</span>
+<p class="text-slate-400">Reinicio de terminal de mantenimiento exitoso.</p>
+</div>
+<div class="space-y-1 opacity-40">
+<span class="text-slate-500 text-[9px]">[23:44:00]</span>
+<p class="text-primary/80">SISTEMA: El Orden prevalece.</p>
+</div>
+</div>
+<!-- Quick Actions Footer -->
+<div class="p-4 bg-background-dark border-t border-border-color grid grid-cols-2 gap-2">
+<button class="bg-surface border border-border-color text-white text-[10px] font-bold p-2 hover:bg-primary/10 hover:border-primary transition-all rounded">
+                    ENVIAR REFUERZOS
+                </button>
+<button class="bg-surface border border-border-color text-white text-[10px] font-bold p-2 hover:bg-primary/10 hover:border-primary transition-all rounded">
+                    NOTIFICAR ALTO MANDO
+                </button>
+<button class="col-span-2 bg-accent-red/20 border border-accent-red/40 text-accent-red text-[10px] font-bold p-2 hover:bg-accent-red/30 transition-all rounded">
+                    BLOQUEO TOTAL
+                </button>
+</div>
+</aside>
+</main>
+<!-- Footer Meta-data Bar -->
+<footer class="h-8 border-t border-border-color bg-surface flex items-center justify-between px-6 font-mono text-[9px] text-slate-500">
+<div class="flex gap-6">
+<span>TERMINAL_ID: 00FF-A12</span>
+<span>ENCRYPT: SHA-256 AES-X</span>
+<span class="text-primary">ENLACE SATELITAL: ACTIVO</span>
+</div>
+<div class="flex gap-4">
+<span class="flex items-center gap-1">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                AUTORIZACIÓN NIVEL 5 CONCEDIDA
+            </span>
+<span>© 2024 EL ORDEN - TODOS LOS DERECHOS RESERVADOS</span>
+</div>
+</footer>
+</body></html>

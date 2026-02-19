@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EL ORDEN - DECRETO CENTRAL</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;800&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "bureau-dark": "#1a1a1c",
+                        "bureau-grey": "#2d2d30",
+                        "bureau-light": "#e5e5e0",
+                        "bureau-accent": "#c41e1e",
+                        "bureau-border": "#404044",
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"],
+                        "condensed": ["Saira Condensed", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-[#0a0f18] text-[#e5e5e0] font-condensed uppercase tracking-wider overflow-x-hidden;
+            }
+        }
+        .scanline-overlay {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%,
+                rgba(0, 0, 0, 0.1) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 100;
+            pointer-events: none;
+        }
+        .document-texture {
+            background-color: #0d141f;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glitch-border {
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+        }
+        .stamp-effect {
+            border: 2px solid #ef4444;
+            color: #ef4444;
+            transform: rotate(-3deg);
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+            text-shadow: 0 0 5px rgba(239, 68, 68, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen"><div class="scanline-overlay fixed inset-0"></div>
+<header class="border-b border-bureau-border bg-bureau-dark px-6 py-2 flex justify-between items-center sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 flex items-center justify-center text-blue-500">
+<span class="material-symbols-outlined text-4xl">visibility</span>
+</div>
+<div class="leading-none">
+<p class="text-[10px] font-bold text-blue-400">PORTAL CENTRAL</p>
+<h1 class="text-xl font-extrabold tracking-tighter text-white">EL ORDEN <span class="text-blue-500">ESTABLE</span></h1>
+</div>
+</div>
+<div class="text-[10px] text-right opacity-60">
+<p>REF: PORTAL_DECRETO_2024_01</p>
+<p>ESTADO: VIGILANCIA ACTIVA</p>
+</div>
+</header>
+<main class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 min-h-[calc(100vh-56px)]">
+<aside class="md:col-span-3 border-r border-bureau-border p-6 bg-bureau-grey/30 bg-[#0a0f18]">
+<div class="mb-8">
+<h3 class="text-xs font-bold border-b border-bureau-accent text-bureau-accent mb-4 pb-1">AVISOS OFICIALES</h3>
+<div class="space-y-6">
+<div class="border-l-2 border-bureau-border pl-3">
+<p class="text-xs opacity-50 mb-1">08:00 HRS</p>
+<p class="text-sm leading-tight">Sector 4 ha sido clausurado para limpieza profunda. No se acerque al perímetro.</p>
+</div>
+<div class="border-l-2 border-bureau-border pl-3">
+<p class="text-xs opacity-50 mb-1">11:30 HRS</p>
+<p class="text-sm leading-tight">Raciones de pensamiento asignadas. Consulte su terminal local.</p>
+</div>
+<div class="border-l-2 border-bureau-accent pl-3 bg-bureau-accent/5 py-1">
+<p class="text-xs text-bureau-accent font-bold mb-1">URGENTE</p>
+<p class="text-sm leading-tight">La denuncia ciudadana es obligatoria. El silencio es complicidad.</p>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-12">
+<div class="p-4 border border-bureau-border bg-black/20">
+<p class="text-[10px] opacity-40 leading-none mb-2">IDENTIFICADOR DE SESIÓN</p>
+<p class="font-mono text-xs break-all opacity-80">UX-8829-ORD-99</p>
+</div>
+</div>
+</aside>
+<section class="md:col-span-6 p-8 md:p-12 document-texture text-bureau-dark shadow-inner">
+<div class="flex flex-col items-center mb-8 relative">
+<div class="w-full aspect-video bg-black/40 glitch-border overflow-hidden relative mb-8 flex items-center justify-center">
+<img alt="Monitor Stack" class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-luminosity" src="{{DATA:IMAGE:SCREEN_35}}"/>
+<div class="relative z-10 text-center">
+<span class="material-symbols-outlined text-red-600 text-6xl block mb-2 animate-pulse">emergency_home</span>
+<h2 class="text-6xl font-extrabold text-white leading-none tracking-tighter shadow-black text-shadow-lg">EL ORDEN <br/><span class="text-blue-500">ES PAZ</span></h2>
+</div>
+</div>
+<p class="text-xs font-bold tracking-[0.4em] text-blue-400/80 uppercase mb-2">// PROTOCOLO_DE_CONDUCTA_01 //</p>
+</div>
+<div class="space-y-8 max-w-lg mx-auto bg-black/20 p-8 glitch-border">
+<div class="relative">
+<span class="text-xs font-bold text-blue-500 mb-1 block">BRECHA_DETECTADA // 01</span>
+<h4 class="font-black text-2xl mb-1 text-white uppercase">Directiva de Visibilidad</h4>
+<p class="font-sans text-sm normal-case text-blue-100/70 leading-relaxed font-medium">
+            Mantenga su posición visible en todo momento. La sombra es el refugio de la duda. Quien no tiene nada que ocultar, no teme a la luz.
+        </p>
+</div>
+<div class="relative">
+<span class="text-xs font-bold text-red-500 mb-1 block">ESTADO: REASIGNANDO // 02</span>
+<h4 class="font-black text-2xl mb-1 text-white uppercase">Directiva de Expresión</h4>
+<p class="font-sans text-sm normal-case text-blue-100/70 leading-relaxed font-medium">
+            El silencio individual es un fallo sistémico. Su voz debe resonar únicamente con la frecuencia del colectivo.
+        </p>
+</div>
+<div class="relative">
+<span class="text-xs font-bold text-blue-500 mb-1 block">ALERTA: DISONANCIA // 03</span>
+<h4 class="font-black text-2xl mb-1 text-white uppercase">Directiva de Seguridad</h4>
+<p class="font-sans text-sm normal-case text-blue-100/70 leading-relaxed font-medium">
+            La vigilancia no es una intrusión, es el abrazo protector del Estado. Renuncie a la privacidad para obtener la paz absoluta.
+        </p>
+</div>
+</div>
+<div class="mt-12 flex flex-col items-center">
+<button class="w-full bg-blue-600 text-white hover:bg-blue-500 transition-all py-4 text-3xl font-black tracking-widest border-b-4 border-blue-800 shadow-[0_0_20px_rgba(59,130,246,0.4)]">
+        OBEDECER
+    </button>
+<p class="mt-4 text-[10px] text-center font-bold text-red-500 animate-pulse">
+        SISTEMA: CRÍTICO | USUARIO: NO AUTORIZADO | TERMINAL: 0X8F2A
+    </p>
+</div>
+</section>
+<aside class="md:col-span-3 border-l border-white/10 p-6 flex flex-col gap-6 bg-[#0a0f18]">
+<div>
+<h3 class="text-[10px] font-bold text-blue-400 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">analytics</span> MÉTRICAS DE ESTADO
+</h3>
+<div class="space-y-4">
+<div class="bg-blue-900/10 p-3 glitch-border">
+<div class="flex justify-between text-[10px] mb-2">
+<span class="text-blue-200/60">TASA DE CUMPLIMIENTO</span>
+<span class="text-blue-400">99.9%</span>
+</div>
+<div class="h-1.5 bg-black/40 w-full">
+<div class="h-1.5 bg-blue-500 w-[99.9%] shadow-[0_0_8px_rgba(59,130,246,0.6)]"></div>
+</div>
+</div>
+<div class="bg-red-900/10 p-3 glitch-border border-red-900/30">
+<div class="flex justify-between text-[10px] mb-2">
+<span class="text-red-200/60">ÍNDICE DE ARMONÍA</span>
+<span class="text-red-400">ÓPTIMO</span>
+</div>
+<div class="h-1.5 bg-black/40 w-full">
+<div class="h-1.5 bg-red-500 w-[90%] shadow-[0_0_8px_rgba(239,68,68,0.6)]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-grow flex items-center justify-center p-4">
+<div class="stamp-effect p-4 text-center bg-red-600/5">
+<p class="text-xs font-black">APROBADO POR</p>
+<p class="text-2xl font-black leading-none">EL CONSEJO</p>
+<p class="text-[8px] mt-1 italic font-sans normal-case">Propiedad Intelectual de El Orden © 1984-2024</p>
+</div>
+</div>
+<div class="space-y-2">
+<button class="w-full border border-bureau-accent text-bureau-accent py-2 text-xs font-bold hover:bg-bureau-accent hover:text-white transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">report</span>
+                INFORMAR DESVIACIÓN
+            </button>
+<button class="w-full border border-bureau-border text-bureau-light/50 py-2 text-xs font-bold cursor-not-allowed">
+                SOLICITAR REVISIÓN (DESHABILITADO)
+            </button>
+</div>
+</aside>
+</main>
+<footer class="bg-blue-900/20 text-white py-2 overflow-hidden whitespace-nowrap border-t border-blue-500/30 backdrop-blur-sm">
+<div class="flex animate-marquee gap-12 items-center">
+<span class="text-[10px] font-bold text-white/80 tracking-[0.2em] flex items-center gap-4">
+<span class="text-black bg-white px-2 py-0.5">ALERTA</span> ENCRIPTACIÓN: AES-256 [COMPROMETIDA] • BRECHA DETECTADA EN SECTOR 7 • EL ORDEN ES PAZ • ROMPE LAS CADENAS • EL SILENCIO ES COMPLICIDAD •
+</span>
+<span class="text-[10px] font-bold text-white/80 tracking-[0.2em] flex items-center gap-4">
+<span class="text-black bg-white px-2 py-0.5">ALERTA</span> ENCRIPTACIÓN: AES-256 [COMPROMETIDA] • BRECHA DETECTADA EN SECTOR 7 • EL ORDEN ES PAZ • ROMPE LAS CADENAS • EL SILENCIO ES COMPLICIDAD •
+</span>
+</div>
+</footer>
+<style>
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+        display: inline-flex;
+        animation: marquee 40s linear infinite;
+    }
+</style>
+</body></html>

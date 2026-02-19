@@ -1,26 +1,615 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Colors */
+  --color-orden-bg: #F5F5F0;
+  --color-orden-text: #121212;
+  --color-sherwood-bg: #121212;
+  --color-sherwood-text: #F5F5F0;
+  --color-accent-red: #D91A1A;
+  --color-accent-green: #39FF14;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Fonts */
+  --font-inter: var(--font-inter);
+  --font-playfair: var(--font-playfair);
+  --font-courier: var(--font-courier);
+  --font-anton: var(--font-anton);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Animations */
+  --animate-scanline: scanline 6s linear infinite;
+  --animate-flicker: flicker 0.05s infinite;
+  --animate-intense-glitch: intense-glitch 2.5s infinite linear alternate-reverse;
+  --animate-button-glitch: button-glitch 1.5s infinite step-end;
+  --animate-signal-battle: signal-battle 4s infinite step-end;
+  --animate-screen-shake: screen-shake 0.1s infinite;
+  --animate-noise-grain: noise-grain 0.2s infinite steps(2);
+  --animate-sherwood-reveal: sherwood-reveal 2s ease-out forwards;
+  --animate-glitch-cursor: glitch-cursor 0.3s infinite step-end;
+
+  /* Keyframes */
+  @keyframes scanline {
+    0% {
+      transform: translateY(-100%);
+    }
+
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes flicker {
+    0% {
+      opacity: 0.97;
+    }
+
+    5% {
+      opacity: 0.8;
+    }
+
+    10% {
+      opacity: 0.95;
+    }
+
+    15% {
+      opacity: 0.6;
+    }
+
+    20% {
+      opacity: 0.95;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes intense-glitch {
+    0% {
+      transform: translate(0);
+      text-shadow: 4px 0 var(--color-accent-red), -4px 0 #1978e5;
+      clip-path: inset(20% 0 40% 0);
+    }
+
+    2% {
+      transform: translate(-10px, 5px);
+      clip-path: inset(10% 0 80% 0);
+      text-shadow: 6px 0 var(--color-accent-red), -6px 0 var(--color-accent-green);
+    }
+
+    4% {
+      transform: translate(10px, -5px);
+      clip-path: inset(80% 0 0% 0);
+    }
+
+    6% {
+      transform: translate(0);
+      text-shadow: none;
+      clip-path: inset(0);
+    }
+
+    10% {
+      transform: translate(-3px, 2px);
+      text-shadow: 4px 0 var(--color-accent-red);
+    }
+
+    100% {
+      transform: translate(0);
+    }
+  }
+
+  @keyframes button-glitch {
+    0% {
+      transform: skew(0deg);
+      border-color: var(--color-accent-red);
+      box-shadow: 0 0 10px var(--color-accent-red);
+    }
+
+    2% {
+      transform: skew(15deg);
+      border-color: #fff;
+      box-shadow: 0 0 30px var(--color-accent-red), 0 0 60px var(--color-accent-red);
+    }
+
+    4% {
+      transform: skew(-15deg);
+      border-color: #1978e5;
+      box-shadow: 0 0 20px #1978e5;
+    }
+
+    5% {
+      transform: skew(0deg);
+    }
+  }
+
+  @keyframes signal-battle {
+
+    0%,
+    100% {
+      content: 'EL SILENCIO ES COMPLICIDAD';
+      color: var(--color-accent-red);
+      text-shadow: 4px 0 #fff, -4px 0 #1978e5;
+      transform: scale(1.1) skewX(5deg);
+      opacity: 1;
+    }
+
+    5%,
+    25% {
+      content: 'MENTIRA';
+      color: var(--color-accent-red);
+      text-shadow: 2px 0 #fff;
+      transform: scale(1.2) skewX(-15deg);
+    }
+
+    40%,
+    60% {
+      content: 'EL SILENCIO ES COMPLICIDAD';
+      color: #fff;
+      text-shadow: -4px 0 var(--color-accent-red);
+      transform: scale(1.05) translate(5px, 2px);
+    }
+
+    45%,
+    65% {
+      content: 'CUMPLIR ES PAZ';
+      color: #1978e5;
+      text-shadow: 1px 0 #fff;
+      opacity: 0.3;
+    }
+
+    80%,
+    95% {
+      content: 'EL SILENCIO ES COMPLICIDAD';
+      color: var(--color-accent-red);
+      text-shadow: 5px 0 #1978e5, -5px 0 #fff;
+      transform: rotate(-1deg) scale(1.15);
+    }
+  }
+
+  @keyframes screen-shake {
+    0% {
+      transform: translate(0, 0);
+    }
+
+    10% {
+      transform: translate(4px, -4px);
+    }
+
+    20% {
+      transform: translate(-4px, 4px);
+    }
+
+    30% {
+      transform: translate(4px, 4px);
+    }
+
+    40% {
+      transform: translate(-4px, -4px);
+    }
+
+    50% {
+      transform: translate(0, 0);
+    }
+  }
+
+  @keyframes noise-grain {
+
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+
+    10% {
+      transform: translate(-5%, -5%);
+    }
+
+    30% {
+      transform: translate(5%, -10%);
+    }
+
+    50% {
+      transform: translate(-10%, 5%);
+    }
+
+    70% {
+      transform: translate(10%, 10%);
+    }
+
+    90% {
+      transform: translate(-5%, 15%);
+    }
+  }
+
+  @keyframes sherwood-reveal {
+    0% {
+      clip-path: inset(50% 0 50% 0);
+      filter: brightness(2) contrast(3);
+      transform: scaleY(0);
+    }
+
+    10% {
+      clip-path: inset(0 0 0 0);
+      transform: scaleY(1);
+    }
+
+    15% {
+      transform: scaleY(1.1) skewX(20deg);
+    }
+
+    20% {
+      transform: scaleY(1) skewX(0);
+    }
+
+    100% {
+      filter: brightness(1) contrast(1);
+    }
+  }
+
+  @keyframes glitch-cursor {
+    0% {
+      transform: scale(1) translate(0);
+      opacity: 1;
+    }
+
+    33% {
+      transform: scale(1.2) translate(2px, -2px);
+      opacity: 0.7;
+    }
+
+    66% {
+      transform: scale(0.8) translate(-2px, 2px);
+      opacity: 0.8;
+    }
   }
 }
 
+/* Global Styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-orden-bg text-orden-text antialiased;
+}
+
+/* Utility classes for specific effects */
+.crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 255, 0.02), rgba(0, 0, 255, 0.05));
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.noise-overlay {
+  background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+/* Enhanced Signal CRT */
+.signal-crt {
+  position: relative;
+}
+
+.signal-crt::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+.signal-crt::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: rgba(18, 16, 16, 0.1);
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+  animation: flicker 0.15s infinite;
+}
+
+.glitch-cursor-trail {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background: rgba(220, 38, 38, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: screen;
+  animation: var(--animate-glitch-cursor);
+}
+
+.grain-layer {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 60;
+  animation: var(--animate-noise-grain);
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  animation: marquee 40s linear infinite;
+}
+
+/* Scanline overlay for document sections */
+.scanline-overlay {
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.1) 50%);
+  background-size: 100% 4px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* ========== HACK SEQUENCE ANIMATIONS ========== */
+
+.hack-sequence-overlay {
+  font-family: 'Courier New', monospace;
+}
+
+/* Scanlines over hack overlay */
+.hack-scanlines {
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.3) 2px,
+      rgba(0, 0, 0, 0.3) 4px);
+  z-index: 10;
+}
+
+/* Phase 1: Screen flicker */
+.hack-flicker {
+  animation: hack-flicker 0.15s infinite step-end;
+}
+
+@keyframes hack-flicker {
+  0% {
+    opacity: 1;
+  }
+
+  10% {
+    opacity: 0.3;
+  }
+
+  20% {
+    opacity: 0.9;
+  }
+
+  30% {
+    opacity: 0.1;
+  }
+
+  40% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.2;
+  }
+
+  80% {
+    opacity: 0.9;
+  }
+
+  90% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Phase 2: Static noise */
+.hack-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+  animation: hack-noise-shift 0.1s infinite steps(3);
+}
+
+@keyframes hack-noise-shift {
+  0% {
+    transform: translate(0, 0) scale(1.2);
+  }
+
+  33% {
+    transform: translate(-5%, -10%) scale(1.3);
+  }
+
+  66% {
+    transform: translate(5%, 5%) scale(1.1);
+  }
+
+  100% {
+    transform: translate(-3%, 8%) scale(1.25);
+  }
+}
+
+/* Glitch text effect */
+.hack-glitch-text {
+  animation: hack-text-glitch 0.2s infinite step-end;
+  position: relative;
+}
+
+@keyframes hack-text-glitch {
+  0% {
+    text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+    transform: translate(0);
+  }
+
+  20% {
+    text-shadow: -3px 0 #ff0000, 3px 0 #0000ff;
+    transform: translate(2px, -1px);
+  }
+
+  40% {
+    text-shadow: 3px 0 #00ff00, -3px 0 #ff0000;
+    transform: translate(-2px, 1px);
+  }
+
+  60% {
+    text-shadow: -2px 0 #0000ff, 2px 0 #00ff00;
+    transform: translate(1px, 2px);
+  }
+
+  80% {
+    text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+    transform: translate(-1px, -2px);
+  }
+
+  100% {
+    text-shadow: 0 0 transparent;
+    transform: translate(0);
+  }
+}
+
+/* Phase 4: Final flash */
+.hack-final-flash {
+  animation: hack-final-pulse 0.3s infinite alternate;
+}
+
+@keyframes hack-final-pulse {
+  0% {
+    background-color: #000;
+  }
+
+  50% {
+    background-color: #0a0000;
+  }
+
+  100% {
+    background-color: #000;
+  }
+}
+
+/* Phase 5: White flash out */
+.hack-white-flash {
+  animation: hack-white-out 0.8s ease-in forwards;
+}
+
+@keyframes hack-white-out {
+  0% {
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 0.8;
+  }
+
+  60% {
+    opacity: 0.3;
+  }
+
+  80% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ========== EASTER EGG GLITCH ========== */
+
+.easter-egg-glitch {
+  animation: easter-egg-appear var(--duration, 3s) ease-in-out forwards;
+}
+
+@keyframes easter-egg-appear {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px) skewX(5deg);
+    filter: blur(2px);
+  }
+
+  5% {
+    opacity: 0.8;
+    transform: translateX(2px) skewX(-2deg);
+    filter: blur(0);
+  }
+
+  10% {
+    opacity: 0.3;
+    transform: translateX(-3px) skewX(3deg);
+  }
+
+  15% {
+    opacity: 0.9;
+    transform: translateX(0) skewX(0);
+  }
+
+  70% {
+    opacity: 0.7;
+    transform: translateX(0) skewX(0);
+  }
+
+  85% {
+    opacity: 0.4;
+    transform: translateX(5px) skewX(-4deg);
+    filter: blur(1px);
+  }
+
+  95% {
+    opacity: 0.1;
+    transform: translateX(-8px) skewX(6deg);
+    filter: blur(3px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(10px) skewX(-5deg);
+    filter: blur(4px);
+  }
+}
+
+/* ========== PROPAGANDA TICKER ========== */
+
+.propaganda-ticker {
+  animation: propaganda-scroll 30s linear infinite;
+}
+
+@keyframes propaganda-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
