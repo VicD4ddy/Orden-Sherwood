@@ -16,7 +16,7 @@ const navLinks = [
 export function Navbar() {
     const router = useRouter();
     const pathname = usePathname();
-    const { theme, triggerHack, triggerReveal, showSocialCredit, setShowSocialCredit } = useTheme();
+    const { theme, setTheme, triggerHack, triggerReveal, showSocialCredit, setShowSocialCredit } = useTheme();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const isSignal = theme === "signal";
@@ -29,18 +29,17 @@ export function Navbar() {
             triggerReveal();
         } else {
             triggerHack();
-            router.push("/terminal");
         }
     };
 
     return (
         <>
-            <header className={`flex items-center justify-between whitespace-nowrap border-b px-6 md:px-20 py-4 backdrop-blur-sm sticky top-0 z-40 transition-colors duration-500 ${isSherwood ? 'border-white/10 bg-black' : isSignal ? 'border-red-500/30 bg-black/90' : 'border-[#1978e5]/30 bg-[#111922]/80'}`}>
+            <header className={`flex items-center justify-between border-b px-4 md:px-20 py-4 backdrop-blur-sm sticky top-0 z-40 transition-colors duration-500 ${isSherwood ? 'border-white/10 bg-black' : isSignal ? 'border-red-500/30 bg-black/90' : 'border-[#1978e5]/30 bg-[#111922]/80'}`}>
                 <div
-                    className="flex items-center gap-4 cursor-crosshair group"
+                    className="flex items-center gap-2 md:gap-4 cursor-crosshair group shrink"
                     onClick={() => router.push("/")}
                 >
-                    <div className={`w-8 h-8 transition-colors flex items-center justify-center ${isSherwood ? 'text-white' : isSignal ? 'text-red-500 animate-pulse' : 'text-[#1978e5] group-hover:text-red-500 group-hover:animate-pulse'}`}>
+                    <div className={`w-6 h-6 md:w-8 md:h-8 transition-colors flex items-center justify-center shrink-0 ${isSherwood ? 'text-white' : isSignal ? 'text-red-500 animate-pulse' : 'text-[#1978e5] group-hover:text-red-500 group-hover:animate-pulse'}`}>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-7 h-7">
                             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                             <circle cx="12" cy="12" r="3" />
@@ -64,7 +63,7 @@ export function Navbar() {
                                     key={link.href}
                                     className={`text-sm font-bold leading-normal tracking-widest transition-all hover:tracking-[0.2em] cursor-pointer ${isActive
                                         ? (isSignal ? "text-red-500 border-b-2 border-red-500 pb-0.5" : "text-[#1978e5] border-b-2 border-[#1978e5] pb-0.5")
-                                        : `text-white/70 ${isSignal ? 'hover:text-red-500' : hoverColor}`
+                                        : `text-white hover:text-white ${isSignal ? 'hover:text-red-500' : hoverColor}`
                                         }`}
                                     onClick={() => router.push(link.href)}
                                 >
@@ -75,6 +74,14 @@ export function Navbar() {
                     </nav>
                     <div className="flex items-center gap-4">
                         {/* Mobile hamburger */}
+                        {isSignal && (
+                            <button
+                                onClick={() => setTheme("orden")}
+                                className="hidden lg:flex items-center text-[#1978e5]/60 hover:text-[#1978e5] text-[10px] font-bold tracking-[0.2em] transition-all px-2 py-1 border border-[#1978e5]/20 hover:border-[#1978e5]/40 rounded bg-[#1978e5]/5 mr-2"
+                            >
+                                [ RESTAURAR ORDEN ]
+                            </button>
+                        )}
                         <button
                             className="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 group"
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -102,10 +109,11 @@ export function Navbar() {
                         ></div>
                     </div>
                 </div>
-            </header>
+            </header >
 
             {/* Mobile Menu Overlay */}
-            <div className={`fixed inset-0 z-50 transition-all duration-500 ease-in-out ${mobileMenuOpen ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"} pointer-events-auto md:hidden overflow-hidden`}>
+            < div className={`fixed inset-0 z-50 transition-all duration-500 ease-in-out ${mobileMenuOpen ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"} pointer-events-auto md:hidden overflow-hidden`
+            }>
                 <div className={`absolute inset-0 transition-colors duration-500 ${isSherwood ? 'bg-black' : isSignal ? 'bg-[#0d1117]' : 'bg-[#111922]'}`}></div>
 
                 {/* Visual Effects */}
@@ -145,7 +153,7 @@ export function Navbar() {
                             return (
                                 <a
                                     key={link.href}
-                                    className={`group flex items-center justify-between py-4 border-b border-white/5 transition-all text-xl font-black italic tracking-widest ${isActive ? (isSignal ? "text-red-500" : "text-[#1978e5]") : "text-white/80 hover:text-white"}`}
+                                    className={`group flex items-center justify-between py-4 border-b border-white/5 transition-all text-xl font-black italic tracking-widest ${isActive ? (isSignal ? "text-red-500" : "text-[#1978e5]") : "text-white hover:text-white"}`}
                                     onClick={() => {
                                         setMobileMenuOpen(false);
                                         router.push(link.href);
@@ -171,6 +179,17 @@ export function Navbar() {
                                 <span className="text-[10px] font-mono font-bold tracking-[0.2em]">DISCORD</span>
                             </a>
                         </div>
+                        {isSignal && (
+                            <button
+                                onClick={() => {
+                                    setMobileMenuOpen(false);
+                                    setTheme("orden");
+                                }}
+                                className="w-full mb-3 rounded h-12 text-white/40 text-[10px] font-bold tracking-[0.3em] border border-white/10 hover:bg-white/5 transition-all"
+                            >
+                                [ RESTAURAR ORDEN ]
+                            </button>
+                        )}
 
                         <button
                             onClick={() => {
@@ -187,7 +206,7 @@ export function Navbar() {
                         </p>
                     </div>
                 </div>
-            </div>
+            </div >
         </>
     );
 }

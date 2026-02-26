@@ -214,12 +214,107 @@ const commandResponses: Record<string, any> = {
         { text: "  Ciertos artistas, bandas y disqueras esconden información...", type: "muted" },
         { text: "  Pistas: FIB 2025, Summerblue, Mexico, Valencia, Caracas...", type: "muted" },
     ],
-    // Default simplified entries for other existing ones
     "STATUS": [
         { text: "ESTADO DEL SISTEMA — EL ORDEN CENTRAL", type: "white" },
         { text: "Firewall OMEGA: REFORZADO", type: "primary" },
         { text: "Protocolo 7B: ACTIVO", type: "primary" },
     ],
+};
+
+const loreArchetypes: Record<string, any> = {
+    "GEOGRAFIA": {
+        orden: [{ text: "REPORTE GEOGRÁFICO: Localidad bajo supervisión. El Orden garantiza la estabilidad en cada nodo del territorio nacional.", type: "primary" }],
+        signal: [{ text: "▮ MAPA DE LIBERTAD ▮", type: "white", isResistance: true }, { text: "Cada ciudad es un foco potencial. La señal de 77.3 MHz está en todas partes, desde los Andes hasta el Caribe.", type: "primary", isResistance: true }]
+    },
+    "RESISTENCIA": {
+        orden: [{ text: "⚠ ALERTA: Término subversivo detectado. Los rumores de 'resistencia' son desinformación propagada por elementos inestables.", type: "alert" }],
+        signal: [{ text: "▮ SOMOS EL RUIDO ▮", type: "white", isResistance: true }, { text: "No es solo música, es el código de nuestra libertad. Sherwood vive en cada acorde distorsionado.", type: "primary", isResistance: true }]
+    },
+    "VIGILANCIA": {
+        orden: [{ text: "SISTEMA OMEGA: Tu seguridad es nuestra prioridad. 2,847 cámaras activas para tu protección constante.", type: "white" }],
+        signal: [{ text: "▮ OJO REVELADO ▮", type: "white", isResistance: true }, { text: "La vigilancia no es protección, es miedo. Hemos cegado los nodos del Sector 04. Ahora es nuestro turno.", type: "primary", isResistance: true }]
+    },
+    "MUSICA": {
+        orden: [{ text: "AVISO CULTURAL: Solo la música armónica aprobada por El Orden es segura. Las frecuencias irregulares dañan la cohesión social.", type: "muted" }],
+        signal: [{ text: "▮ EL ARTE ES EL ARMA ▮", type: "white", isResistance: true }, { text: "La distorsión es la única verdad en un mundo de silencio. Sigue el Riff, busca Sherwood.", type: "primary", isResistance: true }]
+    },
+    "ECONOMIA": {
+        orden: [{ text: "REPORTE FINANCIERO: El Orden Central mantiene la paridad estable. Se prohíbe el comercio de divisas no autorizadas.", type: "primary" }],
+        signal: [{ text: "▮ LA ECONOMÍA DEL CAOS ▮", type: "white", isResistance: true }, { text: "El hambre no se puede censurar. La inflación es el ruido que el Consejo no puede apagar.", type: "primary", isResistance: true }]
+    },
+    "POLITICA": {
+        orden: [{ text: "DIRECTIVA ESTATAL: La política es gestión, no debate. El Consejo Superior decide el futuro de la Nación por el bien común.", type: "primary" }],
+        signal: [{ text: "▮ EL PROCESO FALLIDO ▮", type: "white", isResistance: true }, { text: "Las urnas están vacías de verdad, pero llenas de control. La verdadera soberanía está en la calle y en la red.", type: "primary", isResistance: true }]
+    },
+    "CRISIS": {
+        orden: [{ text: "INFORME DE SITUACIÓN: Los reportes de 'escasez' o 'apagones' son fallos técnicos menores en proceso de reparación.", type: "alert" }],
+        signal: [{ text: "▮ REALIDAD SIN FILTROS ▮", type: "white", isResistance: true }, { text: "No hay luz en las casas porque toda la energía se la llevan sus servidores. La crisis es su método de control.", type: "primary", isResistance: true }]
+    }
+};
+
+// Simplified mapping for 200 words + synonyms
+const loreMapping: Record<string, string> = {
+    // Geografía
+    "VALENCIA": "GEOGRAFIA", "CARACAS": "GEOGRAFIA", "MARACAY": "GEOGRAFIA", "FALCON": "GEOGRAFIA", "TACHIRA": "GEOGRAFIA",
+    "LECHERIA": "GEOGRAFIA", "ANZOATEGUI": "GEOGRAFIA", "CARABOBO": "GEOGRAFIA", "SECTOR 04": "GEOGRAFIA", "ZONA ZERO": "GEOGRAFIA",
+    "EL VIGIA": "GEOGRAFIA", "MERIDA": "GEOGRAFIA", "BARQUISIMETO": "GEOGRAFIA", "SAN CRISTOBAL": "GEOGRAFIA", "PUERTO LA CRUZ": "GEOGRAFIA",
+    "ORIENTE": "GEOGRAFIA", "OCCIDENTE": "GEOGRAFIA", "CENTRAL": "GEOGRAFIA", "CATEDRA": "GEOGRAFIA", "FRONTERA": "GEOGRAFIA",
+    "GUAYANA": "GEOGRAFIA", "ZULIA": "GEOGRAFIA", "MARACAIBO": "GEOGRAFIA", "LOS ANDES": "GEOGRAFIA", "TEPUY": "GEOGRAFIA",
+    "ORINOCO": "GEOGRAFIA", "APURE": "GEOGRAFIA", "LOS LLANOS": "GEOGRAFIA", "DELTA": "GEOGRAFIA", "AMAZONAS": "GEOGRAFIA",
+    "BOLIVAR_ESTADO": "GEOGRAFIA", "MARGARITA": "GEOGRAFIA", "NUEVA ESPARTA": "GEOGRAFIA", "COJEDES": "GEOGRAFIA", "PORTUGUESA": "GEOGRAFIA",
+    "YARACUY": "GEOGRAFIA", "TRUJILLO": "GEOGRAFIA", "ARAGUA": "GEOGRAFIA", "VARGAS": "GEOGRAFIA", "LA GUAIRA": "GEOGRAFIA",
+
+    // Resistencia
+    "SHERWOOD": "RESISTENCIA", "REVOLUCION": "RESISTENCIA", "RUIDO": "RESISTENCIA", "LIBERTAD": "RESISTENCIA", "CUERDAS": "RESISTENCIA",
+    "DISTORSION": "RESISTENCIA", "REBELDE": "RESISTENCIA", "VINILO": "RESISTENCIA", "ANALOGICO": "RESISTENCIA", "CLANDESTINO": "RESISTENCIA",
+    "FRECUENCIA": "RESISTENCIA", "77.3": "RESISTENCIA", "ANTENA": "RESISTENCIA", "RADIO": "RESISTENCIA", "PIRATA": "RESISTENCIA",
+    "NODO": "RESISTENCIA", "SIGNAL": "RESISTENCIA", "MENSAJE": "RESISTENCIA", "VERDAD": "RESISTENCIA", "JUSTICIA": "RESISTENCIA",
+    "UNDERGROUND": "RESISTENCIA", "FANZINE": "RESISTENCIA", "ASAMBLEA": "RESISTENCIA", "BARRICADA": "RESISTENCIA", "GRAFITI": "RESISTENCIA",
+    "PROTESTA": "RESISTENCIA", "GRITO": "RESISTENCIA", "ECO": "RESISTENCIA", "SINTONIA": "RESISTENCIA", "CABLE": "RESISTENCIA",
+    "CHIP": "RESISTENCIA", "CODIGO": "RESISTENCIA", "CIFRADO": "RESISTENCIA", "TUNEL": "RESISTENCIA", "SOMBRA": "RESISTENCIA",
+    "LUZ": "RESISTENCIA", "LLAMA": "RESISTENCIA", "CHISPA": "RESISTENCIA", "INCENDIO": "RESISTENCIA", "VOLUNTAD": "RESISTENCIA",
+    "SUBVERSION": "RESISTENCIA", "REBELION": "RESISTENCIA", "LUCHA": "RESISTENCIA",
+
+    // Vigilancia / El Orden
+    "VIGILANCIA": "VIGILANCIA", "CONTROL": "VIGILANCIA", "CIUDADANO": "VIGILANCIA", "PROTOCOLO": "VIGILANCIA", "OMEGA": "VIGILANCIA",
+    "SILENCIO": "VIGILANCIA", "PAZ": "VIGILANCIA", "ORDEN": "VIGILANCIA", "LEY": "VIGILANCIA", "DECRETO": "VIGILANCIA",
+    "FIREWALL": "VIGILANCIA", "SEGURIDAD": "VIGILANCIA", "REPORTE": "VIGILANCIA", "CERO": "VIGILANCIA", "ABSOLUTO": "VIGILANCIA",
+    "UNIDAD": "VIGILANCIA", "CONFORMIDAD": "VIGILANCIA", "OBEDIENCIA": "VIGILANCIA", "HIERRO": "VIGILANCIA", "MURALLA": "VIGILANCIA",
+    "CONSEJO": "VIGILANCIA", "ALTO MANDO": "VIGILANCIA", "SENSOR": "VIGILANCIA", "CAMARA": "VIGILANCIA", "ESCANER": "VIGILANCIA",
+    "IDENTIDAD": "VIGILANCIA", "BIOMETRIA": "VIGILANCIA", "DATOS": "VIGILANCIA", "ALGORITMO": "VIGILANCIA", "FILTRO": "VIGILANCIA",
+    "CENSURA": "VIGILANCIA", "BLOQUEO": "VIGILANCIA", "MULTA": "VIGILANCIA", "SANCION": "VIGILANCIA", "CARCEL": "VIGILANCIA",
+    "DESTIERRO": "VIGILANCIA", "OLVIDO": "VIGILANCIA", "HISTORIA": "VIGILANCIA", "OFICIAL": "VIGILANCIA", "VERIFICADO": "VIGILANCIA",
+    "POLICIA": "VIGILANCIA", "MILITAR": "VIGILANCIA", "REPRESION": "VIGILANCIA",
+
+    // Música y Arte
+    "INDIE": "MUSICA", "ROCK": "MUSICA", "METAL": "MUSICA", "PUNK": "MUSICA", "TECHNO": "MUSICA",
+    "SINTETIZADOR": "MUSICA", "GUITARRA": "MUSICA", "BATERIA": "MUSICA", "BAJO": "MUSICA", "VOZ": "MUSICA",
+    "MELODIA": "MUSICA", "ARMONIA": "MUSICA", "ACORDE": "MUSICA", "PEDAL": "MUSICA", "CHORUS": "MUSICA",
+    "DELAY": "MUSICA", "REVERB": "MUSICA", "AMPLIFICADOR": "MUSICA", "CONCIERTO": "MUSICA", "ESCENARIO": "MUSICA",
+    "ARTE": "MUSICA", "PINTURA": "MUSICA", "LIENZO": "MUSICA", "PINCEL": "MUSICA", "COLOR": "MUSICA",
+    "GRIS": "MUSICA", "BLANCO": "MUSICA", "NEGRO": "MUSICA", "ROJO": "MUSICA", "NOTA": "MUSICA",
+    "PARTITURA": "MUSICA", "RIFF": "MUSICA", "SOLO": "MUSICA", "ESTRIBILLO": "MUSICA", "VERSO": "MUSICA",
+    "POESIA": "MUSICA", "TEATRO": "MUSICA", "MASCARA": "MUSICA", "ACTUACION": "MUSICA", "DRAMA": "MUSICA",
+    "FUSION": "MUSICA", "SONIDO": "MUSICA", "RITMO": "MUSICA",
+
+    // Política y Realidad Venezolana
+    "PETROLEO": "ECONOMIA", "ORO": "ECONOMIA", "INFLACION": "ECONOMIA", "DOLAR": "ECONOMIA", "BOLIVAR": "ECONOMIA",
+    "ESCASEZ": "CRISIS", "COMUNA": "POLITICA", "CABILDO": "POLITICA", "JUNTA": "POLITICA", "REFERENDUM": "POLITICA",
+    "VOTO": "POLITICA", "URNA": "POLITICA", "FRAUDE": "POLITICA", "CONSTITUCION": "POLITICA", "REPUBLICA": "POLITICA",
+    "PATRIA": "POLITICA", "SALARIO": "ECONOMIA", "CESTA TICKET": "ECONOMIA", "RACIONAMIENTO": "CRISIS", "APAGON": "CRISIS",
+    "GASOLINA": "CRISIS", "REFINERIA": "ECONOMIA", "MINISTERIO": "POLITICA", "PALACIO": "POLITICA", "MIRAFLORES": "POLITICA",
+    "PANTEON": "POLITICA", "LIBERTADOR": "POLITICA", "SOBERANIA": "POLITICA", "IMPERIO": "POLITICA", "HEGEMONIA": "POLITICA",
+    "DOCTRINA": "POLITICA", "MILITANTE": "POLITICA", "OPOSICION": "POLITICA", "ALIANZA": "POLITICA", "PROPAGANDA": "POLITICA",
+    "CADENA": "POLITICA", "ALO": "POLITICA", "PROCESO": "POLITICA", "EXPROPIACION": "POLITICA", "SANCION_POLITICA": "POLITICA",
+    "BARRIO": "GEOGRAFIA", "FAVELA": "GEOGRAFIA", "CLAN": "RESISTENCIA", "COLECTIVO": "POLITICA", "ENCHUFADO": "POLITICA",
+    "MIGRACION": "CRISIS", "EXODO": "CRISIS", "REMESAS": "ECONOMIA", "CORRUPCION": "POLITICA", "TURBIO": "CRISIS",
+    "LUZ_ROJA": "CRISIS", "AGUA": "CRISIS", "HAMBRE": "CRISIS", "MISERIA": "CRISIS", "PUEBLO": "POLITICA",
+
+    // Sinónimos adicionales
+    "DIVISA": "ECONOMIA", "TRUMPS": "ECONOMIA", "VERDES": "ECONOMIA", "PLATA": "ECONOMIA", "DINERO": "ECONOMIA",
+    "LUCAS": "ECONOMIA", "PELAS": "ECONOMIA", "CARA": "GEOGRAFIA", "CCS": "GEOGRAFIA", "VLN": "GEOGRAFIA",
+    "PUEBLO_UNIDO": "POLITICA", "DICTURA": "POLITICA", "TIRANIA": "POLITICA", "OJO": "VIGILANCIA", "LENTES": "VIGILANCIA",
+    "HDP": "POLITICA", "VENEZUELA": "GEOGRAFIA", "VZLA": "GEOGRAFIA", "PAIS": "GEOGRAFIA", "PATRIA_MUE": "POLITICA"
 };
 
 const accessDenied = [
@@ -298,15 +393,18 @@ export default function TerminalPage() {
     }, [commandHistory]);
 
     const handleCommand = () => {
-        const raw = cmdInput.trim();
-        if (!raw) return;
+        const normalize = (str: string) =>
+            str.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-        const cmd = raw.toUpperCase();
+        const rawInput = cmdInput.trim();
+        if (!rawInput) return;
+
+        const cmdNormalized = normalize(rawInput);
         const now = new Date();
         const timestamp = now.toLocaleTimeString("es-ES", { hour12: false });
 
         // Special: LIMPIAR clears history
-        if (cmd === "LIMPIAR") {
+        if (cmdNormalized === "LIMPIAR") {
             setCommandHistory([]);
             setCmdInput("");
             playBeep();
@@ -314,9 +412,9 @@ export default function TerminalPage() {
         }
 
         // Special: HACKEAR triggers the hack sequence
-        if (cmd === "HACKEAR") {
+        if (cmdNormalized === "HACKEAR") {
             setCommandHistory(prev => [...prev, {
-                command: raw,
+                command: rawInput,
                 timestamp,
                 responses: [
                     { text: "⚠ INICIANDO SECUENCIA DE HACKEO...", type: "alert", isResistance: true },
@@ -328,10 +426,28 @@ export default function TerminalPage() {
             return;
         }
 
-        const rawResponses = commandResponses[cmd] || accessDenied;
-        const responses = Array.isArray(rawResponses)
-            ? rawResponses
-            : (isCompromised ? rawResponses.signal : rawResponses.orden);
+        // Find matching key normalizing both
+        const normalizedInput = normalize(rawInput);
+        const matchingKey = Object.keys(commandResponses).find(key => normalize(key) === normalizedInput);
+
+        let responses;
+
+        if (matchingKey) {
+            const rawResponses = commandResponses[matchingKey];
+            responses = Array.isArray(rawResponses)
+                ? rawResponses
+                : (isCompromised ? rawResponses.signal : rawResponses.orden);
+        } else {
+            // Check loreMapping (Archetypes & Synonyms)
+            const loreKey = Object.keys(loreMapping).find(key => normalize(key) === normalizedInput);
+            if (loreKey) {
+                const archetype = loreMapping[loreKey];
+                const data = loreArchetypes[archetype];
+                responses = isCompromised ? data.signal : data.orden;
+            } else {
+                responses = accessDenied;
+            }
+        }
 
         // Check if any response is a resistance message → trigger glitch
         const hasResistance = responses.some((r: any) => r.isResistance);
@@ -345,7 +461,7 @@ export default function TerminalPage() {
         }
 
         setCommandHistory(prev => [...prev, {
-            command: raw,
+            command: rawInput,
             timestamp,
             responses,
         }]);
@@ -615,15 +731,14 @@ export default function TerminalPage() {
                                         <div className="flex items-center gap-2">
                                             <span className="text-[#1978e5] text-sm">❯</span>
                                             <span className="text-slate-500 text-[10px]">[{entry.timestamp}]</span>
-                                            <span className="text-[#1978e5] font-bold text-sm">{entry.command}</span>
+                                            <span className="text-[#1978e5] font-bold text-sm break-all">{entry.command}</span>
                                         </div>
                                         {entry.responses.map((resp, j) => (
-                                            <div key={j} className={`pl-5 border-l-2 ${resp.isResistance ? 'border-red-500 hack-glitch-text' : resp.type === 'alert' ? 'border-red-500/40' : 'border-[#1978e5]/30'}`}>
-                                                <p className={
-                                                    resp.type === "primary" ? "text-[#1978e5]" :
+                                            <div key={j} className={`pl-5 border-l-2 ${resp.isResistance ? 'border-red-500 hack-glitch-text' : resp.type === 'alert' ? 'border-red-500/40' : 'border-[#1978e5]/30'} break-words overflow-hidden max-w-full`}>
+                                                <p className={`whitespace-pre-wrap ${resp.type === "primary" ? "text-[#1978e5]" :
                                                         resp.type === "alert" ? "text-red-400 font-bold" :
                                                             resp.type === "white" ? "text-white font-bold" : "text-slate-400"
-                                                }>{resp.text}</p>
+                                                    }`}>{resp.text}</p>
                                                 {resp.detail && (
                                                     <p className="text-slate-500 text-[11px] mt-1 italic">{resp.detail}</p>
                                                 )}

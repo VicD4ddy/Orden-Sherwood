@@ -302,11 +302,116 @@
       text-shadow: -2px 0 #1978e5;
     }
   }
+
+  @keyframes chromatic-aberration {
+    0% {
+      text-shadow: 2px 0 #ff0000, -2px 0 #0000ff;
+      filter: saturate(1.5);
+    }
+
+    10% {
+      text-shadow: -2px 0 #ff0000, 2px 0 #0000ff;
+    }
+
+    20% {
+      text-shadow: 3px 0 #ff0000, -3px 0 #0000ff;
+      transform: skewX(1deg);
+    }
+
+    30% {
+      text-shadow: -3px 0 #ff0000, 3px 0 #0000ff;
+    }
+
+    40% {
+      text-shadow: 1px 0 #ff0000, -1px 0 #0000ff;
+      filter: saturate(2);
+    }
+
+    100% {
+      text-shadow: 2px 0 #ff0000, -2px 0 #0000ff;
+    }
+  }
+
+  @keyframes vhs-tracking {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    5% {
+      transform: translateY(2px);
+      filter: blur(1px);
+    }
+
+    10% {
+      transform: translateY(0);
+      opacity: 0.8;
+    }
+
+    15% {
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes data-cascade {
+    0% {
+      background-position: 0 0;
+    }
+
+    100% {
+      background-position: 0 1000px;
+    }
+  }
+
+  @keyframes scanline-fast {
+    0% {
+      transform: translateY(-100%);
+    }
+
+    100% {
+      transform: translateY(100vh);
+    }
+  }
+
+  @keyframes system-crash {
+    0% {
+      transform: translate(0);
+      filter: contrast(1) brightness(1);
+    }
+
+    10% {
+      transform: translate(-5px, 2px) skewX(5deg);
+      filter: contrast(100) brightness(2);
+    }
+
+    20% {
+      transform: translate(5px, -2px) skewX(-5deg);
+    }
+
+    30% {
+      transform: translate(-2px, -3px);
+      filter: contrast(1) brightness(1);
+    }
+
+    40% {
+      transform: translate(2px, 3px) scale(1.1);
+    }
+
+    100% {
+      transform: translate(0);
+    }
+  }
 }
 
 /* Global Styles */
 html {
   background-color: #050505;
+  overflow-x: hidden;
 }
 
 body {
@@ -315,6 +420,8 @@ body {
   color: #F5F5F0;
   zoom: 90%;
   min-height: 100vh;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 /* Theme overrides for body background only if necessary, 
